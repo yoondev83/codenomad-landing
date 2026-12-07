@@ -6,7 +6,7 @@ export default function Projects({ data, lang }) {
     <section id="projects" className={styles.section}>
       <h2 className="section-heading">
         <span>{tr(data.title, lang)}</span>
-        <span className="sub">{tr(data.titleMuted, lang)}</span>
+        {data.titleMuted && <span className="sub">{tr(data.titleMuted, lang)}</span>}
       </h2>
       <div className={styles.list}>
         {data.items.map(item => (

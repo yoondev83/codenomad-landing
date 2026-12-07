@@ -6,7 +6,7 @@ export default function Beyond({ data, lang }) {
     <section className={styles.section} aria-labelledby="beyond-title">
       <h2 id="beyond-title" className="section-heading">
         <span>{tr(data.title, lang)}</span>
-        <span className="sub">{tr(data.titleMuted, lang)}</span>
+        {data.titleMuted && <span className="sub">{tr(data.titleMuted, lang)}</span>}
       </h2>
       <ul className={styles.list}>
         {data.items.map((item, i) => (

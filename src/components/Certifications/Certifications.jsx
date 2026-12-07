@@ -18,7 +18,7 @@ export default function Certifications({ data, lang }) {
     <section className={styles.section} aria-labelledby="certs-title">
       <h2 id="certs-title" className="section-heading">
         <span>{tr(data.title, lang)}</span>
-        <span className="sub">{tr(data.titleMuted, lang)}</span>
+        {data.titleMuted && <span className="sub">{tr(data.titleMuted, lang)}</span>}
       </h2>
       <ul className={styles.grid}>
         {data.items.map(cert => {

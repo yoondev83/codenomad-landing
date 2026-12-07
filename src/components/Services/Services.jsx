@@ -6,7 +6,7 @@ export default function Services({ data, lang }) {
     <section id="services" className={styles.section}>
       <h2 className="section-heading">
         <span>{tr(data.title, lang)}</span>
-        <span className="sub">{tr(data.titleMuted, lang)}</span>
+        {data.titleMuted && <span className="sub">{tr(data.titleMuted, lang)}</span>}
       </h2>
       <ol className={styles.list}>
         {data.items.map((item, i) => (

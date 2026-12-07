@@ -8,13 +8,13 @@
   },
   "ui": {
     "nav": [
-      { "href": "#projects", "label": { "en": "Work", "ko": "프로젝트" } },
+      { "href": "#projects", "label": { "en": "Projects", "ko": "프로젝트" } },
       { "href": "#services", "label": { "en": "Services", "ko": "서비스" } },
       { "href": "#experience", "label": { "en": "Experience", "ko": "경력" } },
       { "href": "#contact", "label": { "en": "Contact", "ko": "문의" } }
     ],
-    "ctaStart": { "en": "Start a project", "ko": "프로젝트 문의하기" },
-    "ctaWork": { "en": "See selected work", "ko": "주요 프로젝트 보기" },
+    "ctaStart": { "en": "Get in touch", "ko": "문의하기" },
+    "ctaWork": { "en": "See projects", "ko": "프로젝트 보기" },
     "clockCity": { "en": "Seoul", "ko": "서울" },
     "themeToLight": { "en": "Switch to light mode", "ko": "라이트 모드로 전환" },
     "themeToDark": { "en": "Switch to dark mode", "ko": "다크 모드로 전환" },
@@ -23,126 +23,138 @@
     "home": { "en": "CodeNomad home", "ko": "CodeNomad 홈" }
   },
   "hero": {
-    "eyebrow": { "en": "Salesforce architecture · Integration · Automation", "ko": "Salesforce 아키텍처 · 시스템 통합 · 자동화" },
-    "headline": { "en": "The person who scopes your Salesforce project", "ko": "세일즈포스 프로젝트를 설계한 사람이" },
-    "headlineMuted": { "en": "is the person who builds it.", "ko": "직접 코드까지 구현합니다." },
+    "eyebrow": { "en": "Salesforce · Integration · Automation", "ko": "세일즈포스 · 시스템 연동 · 자동화" },
+    "headline": { "en": "I design your Salesforce project", "ko": "세일즈포스 프로젝트," },
+    "headlineMuted": { "en": "and build it myself.", "ko": "설계부터 개발까지 직접 합니다." },
     "lead": {
-      "en": "I'm Yoonsuk Chang. CodeNomad is my one-person consultancy: architecture, interfaces, UAT and go-live, delivered in English and Korean.",
-      "ko": "장윤석입니다. CodeNomad는 아키텍처, 인터페이스, UAT, 오픈까지 영어와 한국어로 직접 수행하는 1인 세일즈포스 컨설팅입니다."
+      "en": "I'm Yoonsuk Chang, a Salesforce developer. CodeNomad is my one-person business: I handle design, interfaces, UAT and go-live myself, in Korean or English.",
+      "ko": "세일즈포스 개발자 장윤석입니다. CodeNomad는 제가 혼자 운영하는 1인 기업으로, 설계부터 인터페이스 개발, UAT, 오픈까지 직접 맡습니다. 한국어와 영어 모두 가능합니다."
     },
     "portraitAlt": { "en": "Yoonsuk Chang, founder of CodeNomad", "ko": "CodeNomad 대표 장윤석" },
     "proof": [
       { "en": "8 Salesforce certifications", "ko": "세일즈포스 자격증 8개" },
-      { "en": "4+ years enterprise delivery", "ko": "엔터프라이즈 구축 경력 4년+" }
+      { "en": "4+ years on Salesforce SI projects", "ko": "세일즈포스 SI 경력 4년+" }
     ],
     "clients": "Hyundai · Kia · SOLUM · Huvitz · KIOTI USA"
   },
   "integration": {
-    "eyebrow": { "en": "How the pieces connect", "ko": "시스템 연결 구조" },
-    "title": { "en": "Built where systems", "ko": "시스템이 실제로 만나는" },
-    "titleMuted": { "en": "actually meet.", "ko": "연결 지점을 만듭니다." },
+    "eyebrow": { "en": "Integration", "ko": "시스템 연동" },
+    "title": { "en": "Salesforce rarely works alone.", "ko": "세일즈포스만 단독으로 쓰는 곳은 드뭅니다." },
+    "titleMuted": { "en": "Connecting it is most of my work.", "ko": "그걸 연결하는 게 제 주 업무입니다." },
     "body": {
-      "en": "Salesforce rarely runs alone. It talks to ERP, dealer systems, banks, partner portals and automation layers. That's where I focus: making those handoffs reliable, secure and easy to maintain.",
-      "ko": "세일즈포스는 혼자 돌아가지 않습니다. ERP, 딜러 시스템, 금융기관, 파트너 포털, 자동화 레이어와 맞물려 동작합니다. 저는 이 연결 지점이 안정적이고 안전하며 유지보수하기 쉽도록 만드는 데 집중합니다."
+      "en": "SAP and ERP, dealer systems, banks, partner portals, n8n. Most of the projects I've worked on came down to getting Salesforce and these systems to exchange data reliably.",
+      "ko": "SAP·ERP, 딜러 시스템, 금융기관, 파트너 포털, n8n까지. 지금까지 맡은 프로젝트 대부분이 결국 세일즈포스와 이런 시스템이 데이터를 문제없이 주고받게 만드는 일이었습니다."
     },
-    "caption": { "en": "Interfaces · Migrations · Portals · Automation", "ko": "인터페이스 · 마이그레이션 · 포털 · 자동화" },
+    "caption": { "en": "Interfaces · Migration · Portals · Automation", "ko": "인터페이스 · 이관 · 포털 · 자동화" },
     "diagramLabel": {
       "en": "Integration diagram: Salesforce connected to SAP/ERP, dealer DMS, banks over TLS/SSL, an Experience Cloud portal, and n8n with LLMs",
-      "ko": "통합 구조도: 세일즈포스가 SAP/ERP, 딜러 DMS, TLS/SSL 금융기관, Experience Cloud 포털, n8n + LLM과 연결됨"
+      "ko": "연동 구조도: 세일즈포스가 SAP/ERP, 딜러 DMS, TLS/SSL 금융기관, Experience Cloud 포털, n8n + LLM과 연결됨"
     }
   },
   "numbers": [
     {
       "value": "62",
-      "label": { "en": "Interfaces built", "ko": "구축한 인터페이스" },
-      "caption": { "en": "Hyundai Motors DMS across Thailand, the Philippines and Indonesia", "ko": "태국·필리핀·인도네시아 현대자동차 DMS" }
+      "label": { "en": "Interfaces built", "ko": "개발한 인터페이스" },
+      "caption": { "en": "Hyundai Motors DMS in Thailand, the Philippines and Indonesia", "ko": "태국·필리핀·인도네시아 현대자동차 DMS" }
     },
     {
       "value": "60+ / 15",
-      "label": { "en": "Sales / ERP interfaces", "ko": "온라인 세일즈 / ERP 인터페이스" },
-      "caption": { "en": "Kia Thailand: 60+ online sales interfaces and 15 ERP integrations", "ko": "기아 태국: 온라인 세일즈 60개 이상, ERP 연동 15개" }
+      "label": { "en": "Sales / ERP interfaces", "ko": "세일즈 / ERP 인터페이스" },
+      "caption": { "en": "Kia Thailand: 60+ online sales interfaces, 15 ERP integrations", "ko": "기아 태국: 온라인 세일즈 60개 이상, ERP 연동 15개" }
     },
     {
       "value": "80%",
-      "label": { "en": "Lead capture lift", "ko": "리드 수집 증가" },
-      "caption": { "en": "Kia Thailand · QR walk-in page", "ko": "기아 태국 · QR 방문 페이지" }
+      "label": { "en": "More leads captured", "ko": "리드 수집 증가" },
+      "caption": { "en": "Kia Thailand QR walk-in page", "ko": "기아 태국 QR 방문 등록 페이지" }
     },
     {
       "value": "25%",
-      "label": { "en": "Fewer support calls", "ko": "인바운드 문의 감소" },
-      "caption": { "en": "After the I2GDMS customer portal launch", "ko": "I2GDMS 고객 포털 오픈 이후" }
+      "label": { "en": "Fewer support calls", "ko": "문의 전화 감소" },
+      "caption": { "en": "After the I2GDMS customer portal launched", "ko": "I2GDMS 고객 포털 오픈 후" }
     },
     {
       "value": "7",
-      "label": { "en": "Engineers led", "ko": "리딩한 엔지니어" },
-      "caption": { "en": "As part leader at i2MAX", "ko": "i2MAX 파트장 재직 시" }
+      "label": { "en": "Developers led", "ko": "이끈 개발자 수" },
+      "caption": { "en": "As part leader at i2MAX", "ko": "i2MAX 파트장 시절" }
     }
   ],
   "why": {
-    "title": { "en": "Why companies choose", "ko": "기업들이 CodeNomad를" },
-    "titleMuted": { "en": "CodeNomad.", "ko": "선택하는 이유." },
+    "title": { "en": "What's different", "ko": "이런 점이 다릅니다" },
+    "lead": {
+      "en": "There's no hand-off between a PM, an architect and junior developers. The person at your first meeting is the person writing the code.",
+      "ko": "PM, 아키텍트, 주니어 개발자 사이에 일이 넘어가지 않습니다. 첫 미팅에 나온 사람이 그대로 개발까지 합니다."
+    },
     "items": [
       {
-        "title": { "en": "vs. a large SI", "ko": "vs. 대형 SI" },
+        "image": "/seamless.png",
+        "imageAlt": { "en": "A fox and a seal talking through a translator, one writing Korean code and one English", "ko": "한국어 코드와 영어 코드를 쓰는 여우와 물개가 번역기를 사이에 두고 대화하는 그림" },
+        "title": { "en": "Korean and English", "ko": "한국어·영어 소통" },
         "body": {
-          "en": "One senior engineer covers architecture, build, UAT and go-live, with no hand-off between a PM, an architect and junior developers. Enterprise experience from multi-country Hyundai and Kia rollouts and a multi-subsidiary single-org build for SOLUM.",
-          "ko": "PM, 아키텍트, 주니어 개발자 사이의 인수인계 없이 시니어 엔지니어 한 명이 아키텍처부터 구현, UAT, 오픈까지 책임집니다. 현대·기아 다국가 롤아웃과 솔루엠 다법인 단일 Org 구축 경험이 있습니다."
+          "en": "I work in both languages, so Korean companies with global orgs and overseas companies with Korean or Southeast Asian branches don't need an interpreter in the middle.",
+          "ko": "한국어와 영어 모두 업무가 가능해서, 해외 법인이 있는 한국 기업이나 한국·동남아 지사를 둔 해외 기업과도 통역 없이 바로 이야기합니다."
         }
       },
       {
-        "title": { "en": "vs. a freelance developer", "ko": "vs. 일반 프리랜서" },
+        "image": "/system.png",
+        "imageAlt": { "en": "A fox and a seal wiring an application to payment, cloud DB and social systems", "ko": "여우와 물개가 애플리케이션을 결제, 클라우드 DB, 소셜 시스템과 연결하는 그림" },
+        "title": { "en": "Integration", "ko": "시스템 연동" },
         "body": {
-          "en": "The strength is integration, not just configuration: SAP interfaces, ERP and dealer systems, and TLS/SSL bank integrations with Wells Fargo, Huntington Distribution Finance and DLL. Has led a 7-person team.",
-          "ko": "단순 설정이 아니라 시스템 통합이 강점입니다. SAP 인터페이스, ERP·딜러 시스템, Wells Fargo·Huntington Distribution Finance·DLL과의 TLS/SSL 금융 연동을 구축했고, 7인 개발팀을 이끌었습니다."
+          "en": "My main work is integration, not just configuration. I've built SAP interfaces, ERP and dealer system integrations, and TLS/SSL connections to Wells Fargo, Huntington Distribution Finance and DLL.",
+          "ko": "설정 위주 작업보다 연동 개발이 주력입니다. SAP 인터페이스, ERP·딜러 시스템 연동, Wells Fargo·Huntington Distribution Finance·DLL과의 TLS/SSL 연동을 직접 개발했습니다."
         }
       },
       {
-        "title": { "en": "vs. an offshore team", "ko": "vs. 해외 오프쇼어 팀" },
+        "image": "/migration.png",
+        "imageAlt": { "en": "A fox carrying data to a seal at a server marked migration complete", "ko": "여우가 데이터를 옮기고 물개가 서버에서 이관 완료를 확인하는 그림" },
+        "title": { "en": "Code and data migration", "ko": "코드·데이터 이관" },
         "body": {
-          "en": "Bilingual English/Korean delivery for Korean companies with global orgs and foreign companies with Korean or Southeast Asian subsidiaries. Already working remotely across time zones as founding engineer of a Chicago startup's Korea hub.",
-          "ko": "글로벌 Org를 운영하는 한국 기업, 한국·동남아 법인을 둔 외국 기업과 영어·한국어로 일합니다. 시카고 스타트업 한국 허브의 창립 엔지니어로서 이미 시차를 넘는 원격 협업을 하고 있습니다."
+          "en": "Org-to-org moves and migrations off legacy systems, code and data both. The Huvitz project included data migration alongside the SAP interface.",
+          "ko": "Org 간 이관과 레거시 시스템에서 세일즈포스로 넘어오는 이관 모두 코드와 데이터까지 맡습니다. Huvitz 프로젝트에서도 SAP 인터페이스와 함께 데이터 이관을 진행했습니다."
         }
       }
     ]
   },
   "services": {
-    "title": { "en": "What I do best:", "ko": "핵심 서비스:" },
-    "titleMuted": { "en": "Salesforce, end to end.", "ko": "세일즈포스, 처음부터 끝까지." },
+    "title": { "en": "Services", "ko": "서비스" },
+    "titleMuted": { "en": "What you can hire me for.", "ko": "맡길 수 있는 일입니다." },
     "items": [
       {
-        "title": { "en": "Salesforce architecture and end-to-end implementation", "ko": "세일즈포스 아키텍처 설계 및 엔드투엔드 구축" },
+        "title": { "en": "Salesforce design and build", "ko": "세일즈포스 설계·구축" },
         "desc": { "en": "Sales Cloud, Service Cloud, Experience Cloud portals, LWC, Apex", "ko": "Sales Cloud, Service Cloud, Experience Cloud 포털, LWC, Apex" }
       },
       {
-        "title": { "en": "System integration", "ko": "시스템 통합" },
-        "desc": { "en": "SAP/ERP, dealer management systems, financial institutions, REST/SOAP, secure TLS/SSL", "ko": "SAP/ERP, 딜러 관리 시스템(DMS), 금융기관, REST/SOAP, 보안 TLS/SSL" }
+        "title": { "en": "System integration", "ko": "시스템 연동" },
+        "desc": { "en": "SAP/ERP, dealer management systems (DMS), banks and financial institutions, REST/SOAP, TLS/SSL", "ko": "SAP/ERP, 딜러 관리 시스템(DMS), 금융기관, REST/SOAP, TLS/SSL" }
       },
       {
-        "title": { "en": "Code and data migration", "ko": "코드 및 데이터 마이그레이션" },
-        "desc": { "en": "Between orgs and from legacy systems", "ko": "Org 간 이관, 레거시 시스템에서의 이관" }
+        "title": { "en": "Code and data migration", "ko": "코드·데이터 이관" },
+        "desc": { "en": "Org to org, or from a legacy system into Salesforce", "ko": "Org 간 이관, 레거시 시스템에서 세일즈포스로 이관" }
       },
       {
-        "title": { "en": "Workflow automation with n8n", "ko": "n8n 기반 워크플로우 자동화" },
-        "desc": { "en": "Salesforce and SaaS connections, scheduled pipelines, webhooks, notifications", "ko": "세일즈포스·SaaS 연동, 스케줄 파이프라인, 웹훅, 알림" }
+        "title": { "en": "Automation with n8n", "ko": "n8n 자동화" },
+        "desc": { "en": "Connecting Salesforce with other SaaS tools, scheduled jobs, webhooks, Telegram and email alerts", "ko": "세일즈포스와 다른 SaaS 연동, 스케줄 작업, 웹훅, 텔레그램·메일 알림" }
       },
       {
-        "title": { "en": "AI-assisted workflows", "ko": "AI 기반 워크플로우" },
-        "desc": { "en": "LLM summarization, reporting, document generation, data reconciliation, with human approval before any irreversible action", "ko": "LLM 요약, 리포팅, 문서 생성, 데이터 대사. 되돌릴 수 없는 작업은 반드시 사람의 승인을 거칩니다." }
+        "title": { "en": "AI workflows", "ko": "AI 업무 자동화" },
+        "desc": {
+          "en": "Summaries, reports, documents and data checks with LLMs. Anything that can't be undone waits for a person to approve it.",
+          "ko": "LLM으로 요약, 리포트, 문서 작성, 데이터 대사를 자동화합니다. 되돌릴 수 없는 작업은 사람이 승인해야 실행됩니다."
+        }
       }
     ]
   },
   "projects": {
-    "title": { "en": "Selected work:", "ko": "주요 프로젝트:" },
-    "titleMuted": { "en": "Complex problems, solved.", "ko": "복잡한 문제를 풀어온 기록." },
+    "title": { "en": "Projects", "ko": "프로젝트" },
+    "titleMuted": { "en": "Salesforce work since 2022.", "ko": "2022년부터 참여한 세일즈포스 프로젝트입니다." },
     "items": [
       {
         "client": "Huvitz",
         "role": "Technical Project Lead",
         "period": { "en": "Jun 2025 – Mar 2026", "ko": "2025.06 – 2026.03" },
-        "title": { "en": "End-to-end delivery, architecture to go-live", "ko": "아키텍처부터 오픈까지 엔드투엔드 구축" },
+        "title": { "en": "Sales & Service Cloud build with SAP interface", "ko": "Sales·Service Cloud 구축, SAP 인터페이스" },
         "outcome": {
-          "en": "Delivery from solution architecture and sprint planning to UAT and go-live, with on-site workshops to turn business problems into Salesforce requirements.",
-          "ko": "솔루션 설계, 스프린트 계획, UAT, 오픈까지 전 과정을 수행하고, 현장 워크숍으로 비즈니스 문제를 세일즈포스 요구사항으로 정리했습니다."
+          "en": "Took it from design and sprint planning through UAT and go-live. Ran on-site workshops to turn the client's requirements into a Salesforce design.",
+          "ko": "설계와 스프린트 계획부터 UAT, 오픈까지 맡았습니다. 현장 워크숍으로 고객 요구사항을 정리해서 세일즈포스 설계에 반영했습니다."
         },
         "tags": ["Sales Cloud", "Service Cloud", "SAP Interface", "Migration"]
       },
@@ -150,10 +162,10 @@
         "client": "SOLUM",
         "role": "Salesforce Dev Team Leader",
         "period": { "en": "Dec 2024 – Jun 2025", "ko": "2024.12 – 2025.06" },
-        "title": { "en": "Multi-subsidiary single-org build", "ko": "다법인 단일 Org 구축" },
+        "title": { "en": "One org for several subsidiaries", "ko": "여러 법인을 하나의 Org로" },
         "outcome": {
-          "en": "Full sales cycle (lead → opportunity → quote → contract → PO → delivery) for multiple subsidiaries in one org, plus an Experience Cloud partner portal.",
-          "ko": "하나의 Org에서 여러 법인의 전체 영업 사이클(리드 → 영업기회 → 견적 → 계약 → 발주 → 납품)을 구축하고, Experience Cloud 파트너 포털을 설계·구축했습니다."
+          "en": "Built the full sales flow (lead → opportunity → quote → contract → PO → delivery) for several subsidiaries in one org, plus a partner portal on Experience Cloud.",
+          "ko": "리드 → 영업기회 → 견적 → 계약 → 발주 → 납품까지 영업 프로세스 전체를 여러 법인이 한 Org에서 쓰도록 구축했고, Experience Cloud로 파트너 포털을 만들었습니다."
         },
         "tags": ["Sales Cloud", "Experience Cloud", "Partner Portal"]
       },
@@ -161,10 +173,10 @@
         "client": "KIOTI USA",
         "role": "Interface Developer",
         "period": { "en": "Oct 2024 – Dec 2024", "ko": "2024.10 – 2024.12" },
-        "title": { "en": "Secure bank integrations", "ko": "금융기관 보안 연동" },
+        "title": { "en": "Bank interfaces over TLS/SSL", "ko": "금융기관 TLS/SSL 인터페이스" },
         "outcome": {
-          "en": "TLS/SSL interfaces with Huntington Distribution Finance, Wells Fargo and DLL for automated financing workflows.",
-          "ko": "Huntington Distribution Finance, Wells Fargo, DLL과 TLS/SSL 인터페이스를 구축해 금융 처리 워크플로우를 자동화했습니다."
+          "en": "Built secure interfaces to Huntington Distribution Finance, Wells Fargo and DLL so financing requests are handled automatically.",
+          "ko": "Huntington Distribution Finance, Wells Fargo, DLL과 TLS/SSL 인터페이스를 개발해서 금융 처리 업무를 자동화했습니다."
         },
         "tags": ["Integration", "TLS/SSL", "Financial Services"]
       },
@@ -172,10 +184,10 @@
         "client": "I2GDMS Customer Portal",
         "role": "Project Leader",
         "period": { "en": "May 2024 – Nov 2024", "ko": "2024.05 – 2024.11" },
-        "title": { "en": "Customer portal and support hub", "ko": "고객 포털 및 지원 허브" },
+        "title": { "en": "Customer portal and support hub", "ko": "고객 포털·지원 허브" },
         "outcome": {
-          "en": "Booking system and support hub built with LWC, Einstein Bot and Salesforce CMS; 25% fewer inbound support calls after launch.",
-          "ko": "LWC, Einstein Bot, Salesforce CMS로 예약 시스템과 고객 지원 허브를 구축했고, 오픈 후 인바운드 문의가 25% 줄었습니다."
+          "en": "Booking system and support hub on LWC, Einstein Bot and Salesforce CMS. Inbound support calls dropped 25% after launch.",
+          "ko": "LWC, Einstein Bot, Salesforce CMS로 예약 시스템과 고객 지원 허브를 만들었습니다. 오픈 후 문의 전화가 25% 줄었습니다."
         },
         "tags": ["LWC", "Experience Cloud", "Einstein Bot"]
       },
@@ -183,10 +195,10 @@
         "client": "Kia Sales Thailand DMS",
         "role": "Lead Developer",
         "period": { "en": "Jul 2023 – Feb 2024", "ko": "2023.07 – 2024.02" },
-        "title": { "en": "Leading the DMS development team", "ko": "DMS 개발팀 리딩" },
+        "title": { "en": "Led the DMS development team", "ko": "DMS 개발팀 리드" },
         "outcome": {
-          "en": "Led 7 developers; 60+ online sales interfaces and 15 ERP integrations; a QR walk-in page that lifted lead capture by 80%.",
-          "ko": "개발자 7명을 이끌며 온라인 세일즈 인터페이스 60개 이상과 ERP 연동 15개를 구축했고, QR 방문 페이지로 리드 수집을 80% 늘렸습니다."
+          "en": "Led 7 developers on 60+ online sales interfaces and 15 ERP integrations. The QR walk-in page we built raised lead capture by 80%.",
+          "ko": "개발자 7명과 함께 온라인 세일즈 인터페이스 60개 이상, ERP 연동 15개를 개발했습니다. QR 방문 등록 페이지로 리드 수집이 80% 늘었습니다."
         },
         "tags": ["Sales Cloud", "LWC", "FullCalendar"]
       },
@@ -194,52 +206,51 @@
         "client": "Hyundai Motors DMS",
         "role": "Interface Developer",
         "period": { "en": "Sep 2022 – Jun 2023", "ko": "2022.09 – 2023.06" },
-        "title": { "en": "Cross-border DMS interfaces", "ko": "다국가 DMS 인터페이스" },
+        "title": { "en": "DMS interfaces in three countries", "ko": "3개국 DMS 인터페이스" },
         "outcome": {
-          "en": "62 interfaces between Hyundai Motors ICT and Smart Sales Care across Thailand, the Philippines and Indonesia.",
-          "ko": "태국·필리핀·인도네시아에서 현대자동차 ICT와 Smart Sales Care 간 인터페이스 62개를 개발했습니다."
+          "en": "62 interfaces between Hyundai Motors ICT and Smart Sales Care in Thailand, the Philippines and Indonesia.",
+          "ko": "태국·필리핀·인도네시아에서 현대자동차 ICT와 Smart Sales Care 사이 인터페이스 62개를 개발했습니다."
         },
         "tags": ["Integration", "SAP Interface"]
       }
     ]
   },
   "beyond": {
-    "title": { "en": "Beyond Salesforce:", "ko": "세일즈포스 밖에서:" },
-    "titleMuted": { "en": "A stack I run for myself.", "ko": "직접 운영하는 자동화 스택." },
+    "title": { "en": "Side projects", "ko": "개인 프로젝트" },
+    "titleMuted": { "en": "Automation I build and run for myself.", "ko": "직접 만들어서 쓰고 있는 자동화입니다." },
     "items": [
       {
-        "label": { "en": "Automation", "ko": "자동화" },
-        "title": { "en": "Self-hosted automation stack", "ko": "셀프 호스팅 자동화 스택" },
-        "desc": { "en": "n8n in Docker, PostgreSQL with pgvector, Cloudflare Zero Trust, Tailscale, Healthchecks.io monitoring", "ko": "Docker 기반 n8n, pgvector를 쓰는 PostgreSQL, Cloudflare Zero Trust, Tailscale, Healthchecks.io 모니터링" }
+        "label": { "en": "Infra", "ko": "인프라" },
+        "title": { "en": "Self-hosted automation server", "ko": "개인 자동화 서버" },
+        "desc": { "en": "n8n on Docker, PostgreSQL + pgvector, Cloudflare Zero Trust, Tailscale, Healthchecks.io", "ko": "Docker 위 n8n, PostgreSQL + pgvector, Cloudflare Zero Trust, Tailscale, Healthchecks.io" }
       },
       {
-        "label": { "en": "Daily briefing", "ko": "데일리 브리핑" },
-        "title": { "en": "Daily briefing pipeline", "ko": "데일리 브리핑 파이프라인" },
-        "desc": { "en": "News, weather and market data merged and summarized by an LLM, delivered to Telegram every morning", "ko": "뉴스·날씨·시장 데이터를 LLM으로 요약해 매일 아침 Telegram으로 전송" }
+        "label": { "en": "Briefing", "ko": "브리핑" },
+        "title": { "en": "Morning briefing bot", "ko": "아침 브리핑 봇" },
+        "desc": { "en": "Pulls news, weather and market data, summarizes it with an LLM and sends it to Telegram every morning.", "ko": "뉴스·날씨·시장 데이터를 모아 LLM으로 요약하고 매일 아침 텔레그램으로 보내줍니다." }
       },
       {
-        "label": { "en": "Research agents", "ko": "리서치 에이전트" },
-        "title": { "en": "Multi-agent research assistant (in development)", "ko": "멀티 에이전트 리서치 어시스턴트 (개발 중)" },
-        "desc": { "en": "Manager, researcher and reviewer agents across OpenAI and Anthropic models", "ko": "OpenAI·Anthropic 모델 기반 매니저·리서처·리뷰어 에이전트" }
+        "label": { "en": "Agents", "ko": "에이전트" },
+        "title": { "en": "Multi-agent research assistant (in progress)", "ko": "멀티 에이전트 리서치 봇 (개발 중)" },
+        "desc": { "en": "Manager, researcher and reviewer agents on OpenAI and Anthropic models. The reviewer checks the research before an answer goes out.", "ko": "OpenAI·Anthropic 모델로 매니저·리서처·리뷰어 에이전트를 나눴고, 리뷰어가 한 번 검토한 뒤에 답을 줍니다." }
       },
       {
         "label": { "en": "Meet Translator", "ko": "Meet Translator" },
-        "title": { "en": "Chrome extension", "ko": "Chrome 확장 프로그램" },
-        "desc": { "en": "Real-time caption translation and reply suggestions in Google Meet", "ko": "Google Meet 실시간 자막 번역 및 답변 추천" }
+        "title": { "en": "Chrome extension for Google Meet", "ko": "Google Meet용 크롬 확장 프로그램" },
+        "desc": { "en": "Translates captions in real time and suggests replies during calls.", "ko": "회의 중 자막을 실시간으로 번역하고 답변을 추천해줍니다." }
       }
     ]
   },
   "experience": {
-    "title": { "en": "Experience:", "ko": "경력:" },
-    "titleMuted": { "en": "Where I've worked.", "ko": "일해온 곳." },
+    "title": { "en": "Experience", "ko": "경력" },
     "items": [
       {
         "company": "ProCrewz",
         "period": { "en": "Mar 2026 – Present", "ko": "2026.03 – 현재" },
         "role": { "en": "Salesforce Developer, South Korea Hub (Founding Engineer)", "ko": "한국 허브 창립 엔지니어 (Salesforce Developer)" },
         "desc": {
-          "en": "Founding engineer of the Korea hub of a Chicago-based staffing tech startup.",
-          "ko": "미국 시카고 스태핑 테크 스타트업 ProCrewz의 한국 허브 창립 엔지니어."
+          "en": "Founding engineer of the Korea hub of ProCrewz, a Chicago staffing-tech startup. I handle their Salesforce development.",
+          "ko": "미국 시카고 스타트업 ProCrewz의 한국 허브 창립 엔지니어로 세일즈포스 개발을 맡고 있습니다."
         }
       },
       {
@@ -247,15 +258,14 @@
         "period": { "en": "Feb 2022 – Mar 2026", "ko": "2022.02 – 2026.03" },
         "role": { "en": "Lead Salesforce Developer & Part Leader", "ko": "세일즈포스 개발 파트장" },
         "desc": {
-          "en": "Grew from developer to part leader; led 7 engineers delivering Salesforce DMS for Hyundai and Kia across Southeast Asia.",
-          "ko": "개발자에서 파트장으로 성장해 7인 팀을 이끌고, 동남아 현대·기아 세일즈포스 DMS를 납품했습니다."
+          "en": "Joined as a developer and became part leader over four years. Led a team of 7 building Salesforce DMS for Hyundai and Kia in Southeast Asia.",
+          "ko": "개발자로 입사해 4년 동안 파트장까지 했습니다. 7명 팀을 이끌고 동남아 현대·기아 세일즈포스 DMS를 구축했습니다."
         }
       }
     ]
   },
   "certifications": {
-    "title": { "en": "Salesforce certifications:", "ko": "세일즈포스 자격증:" },
-    "titleMuted": { "en": "Eight earned.", "ko": "8개 취득." },
+    "title": { "en": "Salesforce certifications", "ko": "세일즈포스 자격증" },
     "items": [
       { "name": "Platform Integration Architect", "icon": "hexagon" },
       { "name": "Platform Developer I", "icon": "code" },
@@ -269,12 +279,12 @@
   },
   "contact": {
     "headline": {
-      "en": "Have a Salesforce integration, migration or automation problem?",
-      "ko": "세일즈포스 연동, 마이그레이션, 자동화 과제가 있으신가요?"
+      "en": "Need help with Salesforce integration, migration or automation?",
+      "ko": "세일즈포스 연동, 이관, 자동화 관련해서 필요한 게 있으면 연락 주세요."
     },
     "note": [
-      { "en": "Remote · KST (UTC+9)", "ko": "원격 근무 · KST (UTC+9)" },
-      { "en": "Overlaps APAC business hours and US evenings", "ko": "APAC 업무 시간, 미국 저녁 시간대와 겹침" }
+      { "en": "Remote · Korea time (UTC+9)", "ko": "원격 근무 · 한국 시간 (UTC+9)" },
+      { "en": "Reachable during APAC business hours and US evenings", "ko": "한국 업무 시간, 미국 저녁 시간 모두 연락 가능합니다" }
     ]
   }
 }

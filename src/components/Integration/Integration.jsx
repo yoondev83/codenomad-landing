@@ -109,7 +109,7 @@ export default function Integration({ data, lang }) {
         <p className={`eyebrow ${styles.eyebrow}`}>{tr(data.eyebrow, lang)}</p>
         <h2 id="integration-title" className={`section-heading ${styles.heading}`}>
           <span>{tr(data.title, lang)}</span>
-          <span className="sub">{tr(data.titleMuted, lang)}</span>
+          {data.titleMuted && <span className="sub">{tr(data.titleMuted, lang)}</span>}
         </h2>
         <p className={styles.body}>{tr(data.body, lang)}</p>
         <p className={styles.caption}>{tr(data.caption, lang)}</p>
