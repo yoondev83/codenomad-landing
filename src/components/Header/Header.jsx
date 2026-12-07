@@ -1,34 +1,71 @@
-import React, { useState, useEffect } from 'react';
-import { Moon, Sun, Globe } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Sun, Moon } from 'lucide-react';
+import { tr } from '../../i18n';
+import Brand from '../Brand/Brand';
+import LangToggle from '../LangToggle/LangToggle';
 import styles from './Header.module.css';
 
-export default function Header({ theme, toggleTheme, language, toggleLanguage }) {
-  const [scrolled, setScrolled] = useState(false);
+function useClock(timeZone) {
+  const format = () => {
+    try {
+      return new Intl.DateTimeFormat('en-GB', {
+        timeZone,
+        hour: '2-digit',
+        minute: '2-digit',
+        hour12: false,
+      }).format(new Date());
+    } catch {
+      return '';
+    }
+  };
+
+  const [time, setTime] = useState(format);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
-    };
-    window.addEventListener('scroll', handleScroll);
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
+    const id = setInterval(() => setTime(format()), 30000);
+    return () => clearInterval(id);
+    // format only depends on timeZone
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [timeZone]);
+
+  return time;
+}
+
+export default function Header({ ui, settings, lang, setLanguage, theme, toggleTheme }) {
+  const time = useClock(settings.timeZone);
+  const themeLabel = tr(theme === 'dark' ? ui.themeToLight : ui.themeToDark, lang);
 
   return (
-    <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
-      <div className={`container ${styles.headerContent}`}>
-        <div className={styles.brand} onClick={() => window.scrollTo(0, 0)}>
-          <img src="/logo2.png" alt="CodeNomad Logo" className={styles.logoImage} />
-          <div className={styles.logoText}>CodeNomad</div>
-        </div>
-        <div className={styles.controls}>
-          <button onClick={toggleLanguage} className={styles.iconButton} aria-label="Toggle Language">
-            <Globe size={20} />
-            <span className={styles.langText}>{language === 'en' ? 'EN' : 'KO'}</span>
-          </button>
-          <button onClick={toggleTheme} className={styles.iconButton} aria-label="Toggle Theme">
-            {theme === 'dark' ? <Sun size={20} /> : <Moon size={20} />}
-          </button>
-        </div>
+    <header className={styles.header}>
+      <a href="#home" className={styles.home} aria-label={tr(ui.home, lang)}>
+        <Brand />
+      </a>
+
+      <div className={styles.right}>
+        <nav className={styles.nav} aria-label="Primary">
+          {ui.nav.map(item => (
+            <a key={item.href} href={item.href} className={styles.navLink}>
+              {tr(item.label, lang)}
+            </a>
+          ))}
+        </nav>
+
+        {time && (
+          <div className={styles.clock}>
+            {tr(ui.clockCity, lang)} <span className={styles.time}>{time}</span>{' '}
+            <span className={styles.tz}>KST</span>
+          </div>
+        )}
+
+        <LangToggle lang={lang} setLanguage={setLanguage} />
+
+        <button type="button" className={styles.themeToggle} onClick={toggleTheme} aria-label={themeLabel} title={themeLabel}>
+          {theme === 'dark' ? <Sun size={18} strokeWidth={1.75} /> : <Moon size={18} strokeWidth={1.75} />}
+        </button>
+
+        <a href={`mailto:${settings.email}`} className={styles.cta}>
+          {tr(ui.ctaStart, lang)}
+        </a>
       </div>
     </header>
   );

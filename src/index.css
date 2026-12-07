@@ -1,79 +1,95 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* Fonts are loaded in index.html (IBM Plex Sans, Sans KR, Mono). */
 
-/* ── Design Tokens (Light Mode) ───────────────────────────────── */
+/* ── Design tokens (light) ─────────────────────────────────────── */
 :root {
-  --cn-font:            'Inter', -apple-system, BlinkMacSystemFont, 'Helvetica Neue', sans-serif;
-  --cn-bg:              #ffffff;
-  --cn-bg-secondary:    #f5f5f7;
-  --cn-surface:         #ffffff;
-  --cn-surface-raised:  #f5f5f7;
-  --cn-text-primary:    #1d1d1f;
-  --cn-text-secondary:  #6e6e73;
-  --cn-text-tertiary:   #a1a1a6;
-  --cn-accent:          #0071e3;
-  --cn-accent-hover:    #0077ed;
-  --cn-accent-subtle:   #e8f1fb;
-  --cn-border:          #d2d2d7;
-  --cn-border-subtle:   #e8e8ed;
-  --cn-shadow-sm:       0 1px 3px rgba(0,0,0,0.08);
-  --cn-shadow-md:       0 4px 16px rgba(0,0,0,0.10);
-  --cn-shadow-lg:       0 12px 40px rgba(0,0,0,0.12);
-  --cn-radius-sm:       8px;
-  --cn-radius-md:       12px;
-  --cn-radius-lg:       20px;
-  --cn-radius-xl:       28px;
-  --cn-section-padding: 80px 24px;
-  --cn-max-width:       1120px;
-  --cn-header-height:   64px;
-  font-family: var(--cn-font);
-  scroll-behavior: smooth;
+  --bg: #F6F4EF;
+  --surface: #FFFFFF;
+  --ink: #111111;
+  --muted: #5C5A55;
+  --rule: #D8D4CA;
+  --frame-rule: #E8E4DC;
+  --accent: #D9480F;
+
+  --btn-dark-bg: #0E0E0D;
+  --btn-dark-fg: #F6F4EF;
+  --btn-light-bg: #F6F4EF;
+  --btn-light-fg: #0E0E0D;
+
+  --footer-bg: #0E0E0D;
+  --footer-fg: #F6F4EF;
+  --footer-muted: #9A968D;
+  --footer-rule: #2E2D2A;
+  --footer-btn-dark: #2E2D2A;
+
+  --font-sans: 'IBM Plex Sans', 'IBM Plex Sans KR', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', sans-serif;
+  /* --font-mono: uppercase labels (switches to Plex Sans KR in Korean — the
+     monospace space glyph makes Korean word gaps look doubled).
+     --font-code: always monospace (dates, tags, clock, cert names, email). */
+  --font-mono: 'IBM Plex Mono', 'IBM Plex Sans KR', ui-monospace, monospace;
+  --font-code: 'IBM Plex Mono', 'IBM Plex Sans KR', ui-monospace, monospace;
+
+  --header-h: 57px;
+  --container: 1264px;
+  --gutter: 32px;
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+
+  color-scheme: light;
 }
 
-/* ── Design Tokens (Dark Mode) ────────────────────────────────── */
+/* ── Design tokens (dark) ──────────────────────────────────────── */
 html[data-theme="dark"] {
-  --cn-bg:              #000000;
-  --cn-bg-secondary:    #111111;
-  --cn-surface:         #1c1c1e;
-  --cn-surface-raised:  #2c2c2e;
-  --cn-text-primary:    #f5f5f7;
-  --cn-text-secondary:  #98989d;
-  --cn-text-tertiary:   #636366;
-  --cn-accent:          #2997ff;
-  --cn-accent-hover:    #409cff;
-  --cn-accent-subtle:   #0a2a4a;
-  --cn-border:          #38383a;
-  --cn-border-subtle:   #2c2c2e;
-  --cn-shadow-sm:       0 1px 3px rgba(0,0,0,0.4);
-  --cn-shadow-md:       0 4px 16px rgba(0,0,0,0.5);
-  --cn-shadow-lg:       0 12px 40px rgba(0,0,0,0.6);
+  --bg: #0F0F0E;
+  --surface: #181816;
+  --ink: #EDEAE3;
+  --muted: #9A968D;
+  --rule: #2E2D2A;
+  --frame-rule: #2E2D2A;
+  --accent: #FF7A3D;
+
+  --btn-dark-bg: #EDEAE3;
+  --btn-dark-fg: #0F0F0E;
+  --btn-light-bg: #181816;
+  --btn-light-fg: #EDEAE3;
+
+  color-scheme: dark;
 }
 
-/* ── Responsive token overrides ───────────────────────────────── */
-@media (max-width: 768px) {
-  :root { --cn-section-padding: 56px 20px; }
-}
-@media (max-width: 480px) {
-  :root { --cn-section-padding: 48px 16px; --cn-header-height: 56px; }
+@media (max-width: 760px) {
+  :root { --gutter: 20px; }
 }
 
-/* ── Global reset ─────────────────────────────────────────────── */
+/* ── Reset ─────────────────────────────────────────────────────── */
 *, *::before, *::after {
   box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg);
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-  margin: 0;
-  background-color: var(--cn-bg);
-  color: var(--cn-text-primary);
-  font-family: var(--cn-font);
-  transition: background-color 0.3s ease, color 0.3s ease;
+  background-color: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-sans);
   line-height: 1.5;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  transition: background-color 0.2s ease, color 0.2s ease;
 }
 
-h1, h2, h3, h4, h5, h6, p {
-  margin: 0;
+html[lang="ko"] {
+  --font-mono: 'IBM Plex Sans KR', 'IBM Plex Sans', sans-serif;
+}
+
+/* Korean: break between words, not inside them */
+html[lang="ko"] body {
+  word-break: keep-all;
+  overflow-wrap: anywhere;
 }
 
 a {
@@ -82,48 +98,131 @@ a {
 }
 
 button {
-  font-family: inherit;
-  border: none;
+  font: inherit;
   background: none;
+  border: none;
+  color: inherit;
   cursor: pointer;
-  padding: 0;
+}
+
+img, svg {
+  display: block;
 }
 
 ul, ol {
   list-style: none;
-  padding: 0;
-  margin: 0;
 }
 
-/* ── Utilities ─────────────────────────────────────────────── */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+
+section[id] {
+  scroll-margin-top: calc(var(--header-h) + 24px);
+}
+
+/* ── Layout ────────────────────────────────────────────────────── */
 .container {
-  max-width: var(--cn-max-width);
-  margin: 0 auto;
   width: 100%;
+  max-width: calc(var(--container) + var(--gutter) * 2);
+  margin: 0 auto;
+  padding-left: var(--gutter);
+  padding-right: var(--gutter);
 }
 
-.section {
-  padding: var(--cn-section-padding);
+/* ── Shared type ───────────────────────────────────────────────── */
+.mono {
+  font-family: var(--font-mono);
 }
 
-.section-secondary {
-  background-color: var(--cn-bg-secondary);
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink);
 }
 
-/* Animations */
-.reveal {
-  opacity: 0;
-  transform: translateY(24px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
+.section-heading {
+  font-size: 42px;
+  line-height: 48px;
+  font-weight: 700;
+  letter-spacing: -1.15px;
+  color: var(--ink);
+  margin-bottom: 52px;
 }
 
-.reveal.active {
-  opacity: 1;
-  transform: translateY(0);
+.section-heading .sub {
+  display: block;
+  color: var(--muted);
 }
 
-.stagger-1 { transition-delay: 0.1s; }
-.stagger-2 { transition-delay: 0.2s; }
-.stagger-3 { transition-delay: 0.3s; }
-.stagger-4 { transition-delay: 0.4s; }
-.stagger-5 { transition-delay: 0.5s; }
+html[lang="ko"] .section-heading {
+  letter-spacing: -0.8px;
+}
+
+@media (max-width: 760px) {
+  .section-heading {
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.9px;
+    margin-bottom: 36px;
+  }
+}
+
+/* ── Buttons ───────────────────────────────────────────────────── */
+.btn-primary,
+.btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+  line-height: 18px;
+  font-weight: 500;
+  padding: 14px 22px;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+  white-space: nowrap;
+}
+
+.btn-primary {
+  background-color: var(--btn-dark-bg);
+  color: var(--btn-dark-fg);
+}
+
+.btn-primary:hover {
+  background-color: var(--muted);
+}
+
+.btn-secondary {
+  background-color: var(--btn-light-bg);
+  color: var(--btn-light-fg);
+}
+
+.btn-secondary:hover {
+  border-color: var(--ink);
+}
+
+.btn-primary:active,
+.btn-secondary:active {
+  transform: translateY(1px);
+}
+
+/* Keyframes live in each component's .module.css: CSS modules rename
+   animation names, so a global @keyframes would not match. */
+
+/* ── Reduced motion: show everything immediately ──────────────── */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.001ms !important;
+    transition-delay: 0ms !important;
+  }
+}

@@ -1,22 +1,88 @@
 .footer {
-  background-color: #000000; /* Primary background for end section */
-  color: #98989d;
-  padding: 40px 24px;
-  text-align: center;
+  margin-top: 132px;
+  width: 100%;
+  background-color: var(--footer-bg);
+  color: var(--footer-fg);
+  padding: 96px 0 40px;
 }
 
-.footerContent {
+/* In dark mode the page and footer are nearly the same colour; draw the edge */
+:global(html[data-theme="dark"]) .footer {
+  border-top: 1px solid var(--footer-rule);
+}
+
+.top {
   display: flex;
-  flex-direction: column;
-  gap: 8px;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding-bottom: 48px;
+  border-bottom: 1px solid var(--footer-rule);
 }
 
-.footer p {
-  font-size: 0.9rem;
+.ctas {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btnDark,
+.btnLight {
+  font-size: 13.5px;
+  line-height: 18px;
   font-weight: 500;
+  padding: 11px 18px;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, opacity 0.15s ease;
 }
 
-.subtitle {
-  color: #636366;
-  font-size: 0.8rem !important;
+.btnDark {
+  background-color: var(--footer-btn-dark);
+  color: var(--footer-fg);
+}
+
+.btnDark:hover {
+  background-color: #45433F;
+}
+
+.btnLight {
+  background-color: var(--footer-fg);
+  color: var(--footer-bg);
+}
+
+.btnLight:hover {
+  opacity: 0.85;
+}
+
+.bottom {
+  padding-top: 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  font-family: var(--font-code);
+  font-size: 12.5px;
+  line-height: 17.5px;
+  color: var(--footer-muted);
+}
+
+@media (max-width: 760px) {
+  .footer {
+    margin-top: 96px;
+    padding: 64px 0 32px;
+  }
+
+  .top {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 28px;
+    padding-bottom: 32px;
+  }
+
+  .bottom {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
 }

@@ -1,30 +1,29 @@
 import { useEffect } from 'react';
 
+// Marks every [data-reveal] element with [data-inview] once it scrolls into view.
+// CSS in each component decides what "revealed" looks like.
 export function useScrollReveal() {
   useEffect(() => {
-    const observerCallback = (entries, observer) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('active');
-          observer.unobserve(entry.target);
-        }
-      });
-    };
+    const elements = document.querySelectorAll('[data-reveal]');
 
-    const observerOptions = {
-      root: null,
-      rootMargin: '0px',
-      threshold: 0.1,
-    };
+    if (!('IntersectionObserver' in window)) {
+      elements.forEach(el => el.setAttribute('data-inview', ''));
+      return undefined;
+    }
 
-    const observer = new IntersectionObserver(observerCallback, observerOptions);
-    const revealElements = document.querySelectorAll('.reveal');
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.setAttribute('data-inview', '');
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
 
-    revealElements.forEach((el) => observer.observe(el));
-
-    return () => {
-      revealElements.forEach((el) => observer.unobserve(el));
-      observer.disconnect();
-    };
+    elements.forEach(el => observer.observe(el));
+    return () => observer.disconnect();
   }, []);
 }

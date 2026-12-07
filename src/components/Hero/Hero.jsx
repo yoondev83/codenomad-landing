@@ -1,53 +1,45 @@
-import React from 'react';
+import { tr } from '../../i18n';
 import styles from './Hero.module.css';
 
-export default function Hero({ data, language }) {
-  const headline = language === 'en' ? data.headlineEn : data.headlineKo;
-  const subheadline = language === 'en' ? data.subheadlineEn : data.subheadlineKo;
-  
-  // Highlight "CodeNomad" in subheadline
-  const renderSubheadline = (text) => {
-    const parts = text.split(/(CodeNomad)/g);
-    return parts.map((part, i) => 
-      part === 'CodeNomad' ? <span key={i} className={styles.highlight}>{part}</span> : part
-    );
-  };
-
-  const scrollToContact = () => {
-    document.getElementById('contact').scrollIntoView({ behavior: 'smooth' });
-  };
-
+export default function Hero({ data, ui, settings, lang }) {
   return (
-    <section className={`section ${styles.hero}`} id="home">
-      <div className={`container ${styles.heroContainer}`}>
-        <div className={styles.textContent}>
-          <h1 className={`reveal ${styles.headline}`}>{headline}</h1>
-          <p className={`reveal stagger-1 ${styles.subheadline}`}>
-            {renderSubheadline(subheadline)}
-          </p>
-          
-          <div className={styles.certifications}>
-            {data.certifications.map((cert, index) => (
-              <span key={index} className={`reveal stagger-${(index % 5) + 2} ${styles.certBadge}`}>
-                {cert}
-              </span>
-            ))}
-          </div>
+    <section id="home" className={styles.hero}>
+      <p className={`eyebrow ${styles.eyebrow}`}>{tr(data.eyebrow, lang)}</p>
 
-          <div className={`reveal stagger-4 ${styles.actions}`}>
-            <button className={styles.ctaButton} onClick={scrollToContact}>
-              {language === 'en' ? 'Get in Touch' : '문의하기'}
-            </button>
+      <h1 className={styles.headline}>
+        {tr(data.headline, lang)}{' '}
+        <span className={styles.muted}>{tr(data.headlineMuted, lang)}</span>
+      </h1>
+
+      <div className={styles.lower}>
+        <div className={styles.textCol}>
+          <p className={styles.lead}>{tr(data.lead, lang)}</p>
+          <div className={styles.ctas}>
+            <a href={`mailto:${settings.email}`} className="btn-primary">{tr(ui.ctaStart, lang)}</a>
+            <a href="#projects" className="btn-secondary">{tr(ui.ctaWork, lang)}</a>
           </div>
         </div>
-        
-        <div className={`reveal stagger-3 ${styles.imageContent}`}>
-          <img 
-            src="/profile.jpg" 
-            alt="Yoonsuk Chang - CodeNomad" 
-            className={styles.profileImage}
+
+        <div className={styles.portraitWrap}>
+          <img
+            src="/profile.jpg"
+            alt={tr(data.portraitAlt, lang)}
+            className={styles.portrait}
+            width="284"
+            height="284"
+            fetchPriority="high"
           />
         </div>
+      </div>
+
+      <div className={styles.proof}>
+        <div className={styles.proofRule} />
+        <ul className={styles.proofItems}>
+          {data.proof.map((item, i) => (
+            <li key={i} className={styles.proofMono}>{tr(item, lang)}</li>
+          ))}
+          <li className={styles.proofClients}>{data.clients}</li>
+        </ul>
       </div>
     </section>
   );

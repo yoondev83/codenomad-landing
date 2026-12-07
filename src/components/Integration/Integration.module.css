@@ -1,0 +1,136 @@
+.section {
+  margin-top: 128px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 72px;
+  align-items: center;
+}
+
+.eyebrow {
+  margin-bottom: 20px;
+}
+
+.heading {
+  margin-bottom: 26px;
+}
+
+.body {
+  font-size: 15.5px;
+  line-height: 23px;
+  color: var(--muted);
+  max-width: 460px;
+  margin-bottom: 34px;
+}
+
+.caption {
+  font-family: var(--font-mono);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.frame {
+  width: 100%;
+  aspect-ratio: 2 / 1;
+  border: 1px solid var(--frame-rule);
+  background-color: var(--bg);
+  overflow: hidden;
+}
+
+.svgWide,
+.svgTall {
+  width: 100%;
+  height: 100%;
+}
+
+.svgTall {
+  display: none;
+}
+
+.wire {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.25;
+  stroke-dasharray: 240;
+  stroke-dashoffset: 240;
+  transition: stroke-dashoffset 0.7s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.wireAccent {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.5;
+  stroke-dasharray: 140;
+  stroke-dashoffset: 140;
+  transition: stroke-dashoffset 0.5s cubic-bezier(0.22, 1, 0.36, 1) 0.25s;
+}
+
+.frame[data-inview] .wire,
+.frame[data-inview] .wireAccent {
+  stroke-dashoffset: 0;
+}
+
+.node {
+  opacity: 0;
+  transition: opacity 0.35s ease;
+}
+
+.frame[data-inview] .node {
+  opacity: 1;
+}
+
+.frame[data-inview] .node:nth-of-type(2) { transition-delay: 0.06s; }
+.frame[data-inview] .node:nth-of-type(3) { transition-delay: 0.12s; }
+.frame[data-inview] .node:nth-of-type(4) { transition-delay: 0.18s; }
+.frame[data-inview] .node:nth-of-type(5) { transition-delay: 0.24s; }
+.frame[data-inview] .node:nth-of-type(6) { transition-delay: 0.30s; }
+
+.nodeRect {
+  fill: var(--surface);
+  stroke: var(--ink);
+  stroke-width: 1;
+}
+
+.nodeIcon {
+  stroke: var(--ink);
+  fill: none;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.nodeLabel {
+  font-family: var(--font-code);
+  font-size: 11px;
+  fill: var(--ink);
+  text-anchor: middle;
+}
+
+@media (max-width: 1180px) {
+  .section {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+}
+
+@media (max-width: 760px) {
+  .section {
+    margin-top: 80px;
+  }
+
+  /* Phones get the stacked layout so 11px labels stay readable */
+  .frame {
+    aspect-ratio: 340 / 424;
+    max-width: 420px;
+  }
+
+  .svgWide {
+    display: none;
+  }
+
+  .svgTall {
+    display: block;
+  }
+}

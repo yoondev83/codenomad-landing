@@ -7,11 +7,28 @@
     <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
     <link rel="manifest" href="/manifest.json" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    
+    <meta name="theme-color" content="#F6F4EF" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0F0F0E" media="(prefers-color-scheme: dark)" />
+
+    <!-- Fonts: IBM Plex Sans / Sans KR / Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+
+    <!-- Apply saved theme before first paint (avoids a light/dark flash) -->
+    <script>
+      try {
+        var t = localStorage.getItem('cn-theme') || 'dark';
+        document.documentElement.setAttribute('data-theme', t);
+        var l = localStorage.getItem('cn-lang');
+        if (l === 'ko' || l === 'en') document.documentElement.lang = l;
+      } catch (e) {}
+    </script>
+
     <!-- SEO & Open Graph Meta Tags -->
-    <meta name="description" content="Yoonsuk Chang - Salesforce Specialist & Independent Developer at CodeNomad. Transforming complex business processes into seamless digital experiences." />
+    <meta name="description" content="CodeNomad is Yoonsuk Chang's one-person Salesforce consultancy: architecture, integration, migration and automation, delivered in English and Korean. The person who scopes your project is the person who builds it." />
     <meta property="og:title" content="CodeNomad | Yoonsuk Chang" />
-    <meta property="og:description" content="Salesforce Specialist & Independent Developer" />
+    <meta property="og:description" content="Salesforce architecture, integration and automation. The person who scopes your project is the person who builds it." />
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://yoondev.com/" />
     <link rel="canonical" href="https://yoondev.com/" />

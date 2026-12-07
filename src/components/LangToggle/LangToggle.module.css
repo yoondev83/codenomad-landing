@@ -1,0 +1,36 @@
+.toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: var(--font-code);
+  font-size: 13px;
+  line-height: 18px;
+  letter-spacing: 0.5px;
+  color: var(--muted);
+}
+
+.btn {
+  padding: 2px 0;
+  color: var(--muted);
+  border-bottom: 1.5px solid transparent;
+  transition: color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:hover {
+  color: var(--ink);
+}
+
+.active {
+  color: var(--ink);
+  border-bottom-color: var(--accent);
+}
+
+.onDark,
+.onDark .btn {
+  color: var(--footer-muted);
+}
+
+.onDark .btn:hover,
+.onDark .active {
+  color: var(--footer-fg);
+}

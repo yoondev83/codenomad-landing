@@ -2,17 +2,26 @@ import { useState, useEffect } from 'react';
 
 export function useLanguage() {
   const [language, setLanguage] = useState(() => {
-    const saved = localStorage.getItem('cn-lang');
-    return saved || 'en';
+    try {
+      const saved = localStorage.getItem('cn-lang');
+      return saved === 'ko' || saved === 'en' ? saved : 'en';
+    } catch {
+      return 'en';
+    }
   });
 
   useEffect(() => {
-    localStorage.setItem('cn-lang', language);
+    document.documentElement.lang = language;
+    try {
+      localStorage.setItem('cn-lang', language);
+    } catch {
+      // storage unavailable (private mode etc.) — language still works for this visit
+    }
   }, [language]);
 
   const toggleLanguage = () => {
     setLanguage(prev => (prev === 'en' ? 'ko' : 'en'));
   };
 
-  return { language, toggleLanguage };
+  return { language, setLanguage, toggleLanguage };
 }

@@ -20,9 +20,9 @@ Let's build something great together.
 🔗 LinkedIn: https://www.linkedin.com/in/yoonsukchang/
 `;
 
-const styleTitle = "font-size: 24px; font-weight: bold; color: #0071e3; margin-bottom: 8px;";
-const styleBody = "font-size: 14px; color: #1d1d1f;";
-const styleContact = "font-size: 14px; font-weight: bold; color: #6e6e73;";
+const styleTitle = "font-size: 24px; font-weight: bold; color: #D9480F; margin-bottom: 8px;";
+const styleBody = "font-size: 14px; color: #111111;";
+const styleContact = "font-size: 14px; font-weight: bold; color: #5C5A55;";
 
 console.log(greeting, styleTitle, styleBody, styleContact);
 

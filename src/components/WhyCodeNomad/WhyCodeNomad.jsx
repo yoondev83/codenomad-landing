@@ -1,36 +1,21 @@
-import React from 'react';
+import { tr } from '../../i18n';
 import styles from './WhyCodeNomad.module.css';
 
-const WhyCodeNomad = ({ data, language }) => {
+export default function WhyCodeNomad({ data, lang }) {
   return (
-    <section id="why" className={`section section-secondary ${styles.whySection} reveal`}>
-      <div className={`container ${styles.whyContainer}`}>
-        <h2 className="section-title">
-          {language === 'en' ? data.titleEn : data.titleKo}
-        </h2>
-        
-        <div className={styles.featuresGrid}>
-          {data.features.map((feature) => (
-            <div key={feature.id} className={styles.featureCard}>
-              <div className={styles.imageContainer}>
-                <img 
-                  src={feature.image} 
-                  alt={language === 'en' ? feature.titleEn : feature.titleKo} 
-                  className={styles.featureImage}
-                />
-              </div>
-              <h3 className={styles.featureTitle}>
-                {language === 'en' ? feature.titleEn : feature.titleKo}
-              </h3>
-              <p className={styles.featureDesc}>
-                {language === 'en' ? feature.descEn : feature.descKo}
-              </p>
-            </div>
-          ))}
-        </div>
+    <section id="why" className={styles.section}>
+      <h2 className="section-heading">
+        <span>{tr(data.title, lang)}</span>
+        <span className="sub">{tr(data.titleMuted, lang)}</span>
+      </h2>
+      <div className={styles.grid}>
+        {data.items.map((item, i) => (
+          <div key={i}>
+            <h3 className={styles.colTitle}>{tr(item.title, lang)}</h3>
+            <p className={styles.colBody}>{tr(item.body, lang)}</p>
+          </div>
+        ))}
       </div>
     </section>
   );
-};
-
-export default WhyCodeNomad;
+}

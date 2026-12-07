@@ -1,40 +1,53 @@
-import React from 'react';
 import { useTheme } from './hooks/useTheme';
 import { useLanguage } from './hooks/useLanguage';
 import { useScrollReveal } from './hooks/useScrollReveal';
-import portfolioData from './data/portfolio.json';
+import content from './data/portfolio.json';
 
 import Header from './components/Header/Header';
 import Hero from './components/Hero/Hero';
+import Integration from './components/Integration/Integration';
+import Numbers from './components/Numbers/Numbers';
 import WhyCodeNomad from './components/WhyCodeNomad/WhyCodeNomad';
-import Experience from './components/Experience/Experience';
+import Services from './components/Services/Services';
 import Projects from './components/Projects/Projects';
+import Beyond from './components/Beyond/Beyond';
+import Experience from './components/Experience/Experience';
+import Certifications from './components/Certifications/Certifications';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 
 function App() {
   const { theme, toggleTheme } = useTheme();
-  const { language, toggleLanguage } = useLanguage();
-  
-  // Initialize scroll animations
+  const { language, setLanguage } = useLanguage();
+
   useScrollReveal();
+
+  const { settings, ui } = content;
+  const lang = language;
 
   return (
     <>
-      <Header 
-        theme={theme} 
-        toggleTheme={toggleTheme} 
-        language={language} 
-        toggleLanguage={toggleLanguage} 
+      <Header
+        ui={ui}
+        settings={settings}
+        lang={lang}
+        setLanguage={setLanguage}
+        theme={theme}
+        toggleTheme={toggleTheme}
       />
-      <main>
-        <Hero data={portfolioData.hero} language={language} />
-        <WhyCodeNomad data={portfolioData.whyCodeNomad} language={language} />
-        <Experience experiences={portfolioData.experiences} language={language} />
-        <Projects projects={portfolioData.projects} language={language} />
-        <Contact settings={portfolioData.settings} language={language} />
+      <main className="container">
+        <Hero data={content.hero} ui={ui} settings={settings} lang={lang} />
+        <Integration data={content.integration} lang={lang} />
+        <Numbers items={content.numbers} lang={lang} />
+        <WhyCodeNomad data={content.why} lang={lang} />
+        <Services data={content.services} lang={lang} />
+        <Projects data={content.projects} lang={lang} />
+        <Beyond data={content.beyond} lang={lang} />
+        <Experience data={content.experience} lang={lang} />
+        <Certifications data={content.certifications} lang={lang} />
+        <Contact data={content.contact} ui={ui} settings={settings} lang={lang} />
       </main>
-      <Footer language={language} />
+      <Footer ui={ui} settings={settings} lang={lang} setLanguage={setLanguage} />
     </>
   );
 }
