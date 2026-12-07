@@ -76,7 +76,15 @@ function replaceOnce(html, search, replacement, what) {
   return html.replace(search, replacement);
 }
 
-const template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+let template = await fs.readFile(path.join(dist, 'index.html'), 'utf8');
+
+// Inline the (small) CSS bundle so first paint doesn't wait for another request.
+const cssLink = template.match(/<link rel="stylesheet"[^>]*href="(\/assets\/[^"]+\.css)"[^>]*>/);
+if (cssLink) {
+  const css = await fs.readFile(path.join(dist, cssLink[1]), 'utf8');
+  template = template.replace(cssLink[0], `<style>${css}</style>`);
+  console.log(`inlined ${cssLink[1]} (${(css.length / 1024).toFixed(1)} KB)`);
+}
 
 for (const lang of Object.keys(PAGES)) {
   const p = PAGES[lang];

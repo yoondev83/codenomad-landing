@@ -5,28 +5,28 @@ const GA_ID = 'G-XMMVLVEP6P';
 let ready = false;
 const queue = [];
 
-// GA loads after the page is idle so it doesn't hold up the first render.
-// Events fired before that are queued and sent once it is ready.
+// gtag.js is ~700 ms of main-thread work on a mid-range phone, so it loads
+// on the visitor's first interaction (scroll, tap, key) or after 6 seconds,
+// whichever comes first. Events fired before that are queued.
+const INTERACTION_EVENTS = ['pointerdown', 'keydown', 'scroll', 'touchstart'];
+const FALLBACK_DELAY_MS = 6000;
+
 export function startAnalytics() {
   if (typeof window === 'undefined' || ready) return;
 
+  let timer;
   const init = () => {
-    ReactGA.initialize(GA_ID);
+    if (ready) return;
     ready = true;
+    clearTimeout(timer);
+    INTERACTION_EVENTS.forEach((type) => window.removeEventListener(type, init));
+    ReactGA.initialize(GA_ID);
     ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
     queue.splice(0).forEach(([name, params]) => ReactGA.event(name, params));
   };
 
-  const schedule = () => {
-    if ('requestIdleCallback' in window) {
-      window.requestIdleCallback(init, { timeout: 4000 });
-    } else {
-      setTimeout(init, 2000);
-    }
-  };
-
-  if (document.readyState === 'complete') schedule();
-  else window.addEventListener('load', schedule, { once: true });
+  INTERACTION_EVENTS.forEach((type) => window.addEventListener(type, init, { once: true, passive: true }));
+  timer = setTimeout(init, FALLBACK_DELAY_MS);
 }
 
 export function track(name, params = {}) {

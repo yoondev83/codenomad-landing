@@ -2,9 +2,9 @@
   to { opacity: 1; }
 }
 
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
+@keyframes slideUp {
+  from { transform: translateY(14px); }
+  to { transform: none; }
 }
 
 @keyframes drawRule {
@@ -36,8 +36,8 @@
   max-width: 1080px;
   margin-bottom: 42px;
   text-wrap: balance;
-  opacity: 0;
-  animation: fadeUp 0.65s var(--ease-out) 0.05s forwards;
+  /* Largest element on first paint: visible immediately (no opacity fade) */
+  animation: slideUp 0.65s var(--ease-out) both;
 }
 
 :global(html[lang="ko"]) .headline {
