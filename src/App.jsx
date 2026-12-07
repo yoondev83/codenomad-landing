@@ -9,6 +9,7 @@ import Integration from './components/Integration/Integration';
 import Numbers from './components/Numbers/Numbers';
 import WhyCodeNomad from './components/WhyCodeNomad/WhyCodeNomad';
 import Services from './components/Services/Services';
+import HowIWork from './components/HowIWork/HowIWork';
 import Projects from './components/Projects/Projects';
 import Beyond from './components/Beyond/Beyond';
 import Experience from './components/Experience/Experience';
@@ -16,9 +17,9 @@ import Certifications from './components/Certifications/Certifications';
 import Contact from './components/Contact/Contact';
 import Footer from './components/Footer/Footer';
 
-function App() {
-  const { theme, toggleTheme } = useTheme();
-  const { language, setLanguage } = useLanguage();
+function App({ initialLang = 'en' }) {
+  const { toggleTheme } = useTheme();
+  const { language, setLanguage } = useLanguage(initialLang);
 
   useScrollReveal();
 
@@ -32,15 +33,15 @@ function App() {
         settings={settings}
         lang={lang}
         setLanguage={setLanguage}
-        theme={theme}
         toggleTheme={toggleTheme}
       />
-      <main className="container">
-        <Hero data={content.hero} ui={ui} settings={settings} lang={lang} />
+      <main id="main" className="container">
+        <Hero data={content.hero} ui={ui} lang={lang} />
         <Integration data={content.integration} lang={lang} />
-        <Numbers items={content.numbers} lang={lang} />
+        <Numbers items={content.numbers} label={content.numbersLabel} lang={lang} />
         <WhyCodeNomad data={content.why} lang={lang} />
         <Services data={content.services} lang={lang} />
+        <HowIWork data={content.howIWork} lang={lang} />
         <Projects data={content.projects} lang={lang} />
         <Beyond data={content.beyond} lang={lang} />
         <Experience data={content.experience} lang={lang} />

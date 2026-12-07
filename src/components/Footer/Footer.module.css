@@ -67,6 +67,23 @@
   color: var(--footer-muted);
 }
 
+.legal {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 20px;
+}
+
+.privacy {
+  color: var(--footer-muted);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.privacy:hover {
+  color: var(--footer-fg);
+}
+
 @media (max-width: 760px) {
   .footer {
     margin-top: 96px;

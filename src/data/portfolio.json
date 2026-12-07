@@ -20,7 +20,9 @@
     "themeToDark": { "en": "Switch to dark mode", "ko": "다크 모드로 전환" },
     "copy": { "en": "Copy", "ko": "복사" },
     "copied": { "en": "Copied", "ko": "복사됨" },
-    "home": { "en": "CodeNomad home", "ko": "CodeNomad 홈" }
+    "home": { "en": "CodeNomad home", "ko": "CodeNomad 홈" },
+    "privacy": { "en": "Privacy", "ko": "개인정보 처리 안내" },
+    "skip": { "en": "Skip to content", "ko": "본문으로 바로가기" }
   },
   "hero": {
     "eyebrow": { "en": "Salesforce · Integration · Automation", "ko": "세일즈포스 · 시스템 연동 · 자동화" },
@@ -35,6 +37,7 @@
       { "en": "8 Salesforce certifications", "ko": "세일즈포스 자격증 8개" },
       { "en": "4+ years on Salesforce SI projects", "ko": "세일즈포스 SI 경력 4년+" }
     ],
+    "clientsLabel": { "en": "Projects at i2MAX:", "ko": "i2MAX 재직 시 프로젝트:" },
     "clients": "Hyundai · Kia · SOLUM · Huvitz · KIOTI USA"
   },
   "integration": {
@@ -51,6 +54,7 @@
       "ko": "연동 구조도: 세일즈포스가 SAP/ERP, 딜러 DMS, TLS/SSL 금융기관, Experience Cloud 포털, n8n + LLM과 연결됨"
     }
   },
+  "numbersLabel": { "en": "Results from i2MAX projects, 2022–2026", "ko": "i2MAX 재직 시 프로젝트 성과 (2022–2026)" },
   "numbers": [
     {
       "value": "62",
@@ -86,7 +90,7 @@
     },
     "items": [
       {
-        "image": "/seamless.png",
+        "image": "/seamless.webp",
         "imageAlt": { "en": "A fox and a seal talking through a translator, one writing Korean code and one English", "ko": "한국어 코드와 영어 코드를 쓰는 여우와 물개가 번역기를 사이에 두고 대화하는 그림" },
         "title": { "en": "Korean and English", "ko": "한국어·영어 소통" },
         "body": {
@@ -95,7 +99,7 @@
         }
       },
       {
-        "image": "/system.png",
+        "image": "/system.webp",
         "imageAlt": { "en": "A fox and a seal wiring an application to payment, cloud DB and social systems", "ko": "여우와 물개가 애플리케이션을 결제, 클라우드 DB, 소셜 시스템과 연결하는 그림" },
         "title": { "en": "Integration", "ko": "시스템 연동" },
         "body": {
@@ -104,7 +108,7 @@
         }
       },
       {
-        "image": "/migration.png",
+        "image": "/migration.webp",
         "imageAlt": { "en": "A fox carrying data to a seal at a server marked migration complete", "ko": "여우가 데이터를 옮기고 물개가 서버에서 이관 완료를 확인하는 그림" },
         "title": { "en": "Code and data migration", "ko": "코드·데이터 이관" },
         "body": {
@@ -143,9 +147,35 @@
       }
     ]
   },
+  "howIWork": {
+    "title": { "en": "How I work", "ko": "일하는 방식" },
+    "titleMuted": { "en": "Pick whichever fits your project.", "ko": "프로젝트에 맞는 방식으로 진행합니다." },
+    "items": [
+      {
+        "title": { "en": "Project-based", "ko": "프로젝트 단위" },
+        "desc": { "en": "We agree on scope and deliverables up front, and the contract covers that.", "ko": "범위와 결과물을 먼저 정하고, 그 기준으로 계약합니다." }
+      },
+      {
+        "title": { "en": "Monthly contract", "ko": "월 단위 계약" },
+        "desc": { "en": "I work with your team for a set period.", "ko": "정해진 기간 동안 팀에 합류해서 일합니다." }
+      },
+      {
+        "title": { "en": "Maintenance & support", "ko": "유지보수·운영" },
+        "desc": { "en": "Support and improvements after go-live, billed monthly or hourly.", "ko": "오픈 이후 운영과 개선을 월 단위 또는 시간 단위로 맡습니다." }
+      },
+      {
+        "title": { "en": "Part-time", "ko": "파트타임" },
+        "desc": { "en": "A fixed number of hours each week.", "ko": "주 단위로 시간을 정해서 참여합니다." }
+      }
+    ],
+    "note": [
+      { "en": "Start date: let's discuss", "ko": "시작 일정은 문의 주시면 협의합니다" },
+      { "en": "Remote · Korean or English", "ko": "원격 근무 · 한국어/영어" }
+    ]
+  },
   "projects": {
     "title": { "en": "Projects", "ko": "프로젝트" },
-    "titleMuted": { "en": "Salesforce work since 2022.", "ko": "2022년부터 참여한 세일즈포스 프로젝트입니다." },
+    "titleMuted": { "en": "Salesforce projects at i2MAX, 2022–2026.", "ko": "i2MAX 재직 중(2022–2026) 참여한 세일즈포스 프로젝트입니다." },
     "items": [
       {
         "client": "Huvitz",
@@ -281,6 +311,18 @@
     "headline": {
       "en": "Need help with Salesforce integration, migration or automation?",
       "ko": "세일즈포스 연동, 이관, 자동화 관련해서 필요한 게 있으면 연락 주세요."
+    },
+    "form": {
+      "name": { "en": "Name", "ko": "이름" },
+      "email": { "en": "Email", "ko": "이메일" },
+      "company": { "en": "Company (optional)", "ko": "회사 (선택)" },
+      "message": { "en": "What do you need help with?", "ko": "문의 내용" },
+      "messagePlaceholder": { "en": "Your Salesforce org, what you want to build or fix, and rough timing.", "ko": "사용 중인 세일즈포스 환경, 필요한 작업, 대략적인 일정을 적어 주세요." },
+      "submit": { "en": "Send", "ko": "보내기" },
+      "sending": { "en": "Sending…", "ko": "보내는 중…" },
+      "sent": { "en": "Sent. I'll reply by email.", "ko": "보냈습니다. 확인 후 메일로 답장드릴게요." },
+      "error": { "en": "Couldn't send the form. Please email me instead:", "ko": "전송에 실패했어요. 아래 메일로 보내 주세요:" },
+      "or": { "en": "Or email me directly", "ko": "메일로 바로 보내셔도 됩니다" }
     },
     "note": [
       { "en": "Remote · Korea time (UTC+9)", "ko": "원격 근무 · 한국 시간 (UTC+9)" },

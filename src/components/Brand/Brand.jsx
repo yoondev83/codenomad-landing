@@ -4,7 +4,7 @@ import styles from './Brand.module.css';
 export default function Brand({ onDark = false }) {
   return (
     <span className={`${styles.brand} ${onDark ? styles.onDark : ''}`}>
-      <img src="/logo2.png" alt="" className={styles.logo} width="28" height="26" />
+      <img src="/logo-mark.png" alt="" className={styles.logo} width="28" height="26" />
       <span className={styles.wordmark}>CodeNomad</span>
     </span>
   );

@@ -1,13 +1,13 @@
 # CodeNomad - Yoonsuk Chang (장윤석)
 
-> CodeNomad is a one-person Salesforce and automation consultancy in South Korea, run by Yoonsuk Chang: a Salesforce developer/architect with 8 Salesforce certifications (including Platform Integration Architect), 4+ years of enterprise delivery for Hyundai, Kia, SOLUM, Huvitz and KIOTI USA, and hands-on production experience building AI and n8n automation outside Salesforce. Works in English and Korean, remotely, on KST (UTC+9).
+> CodeNomad is a one-person Salesforce and automation consultancy in South Korea, run by Yoonsuk Chang: a Salesforce developer/architect with 8 Salesforce certifications (including Platform Integration Architect), 4+ years of enterprise delivery at i2MAX for Hyundai, Kia, SOLUM, Huvitz and KIOTI USA, and hands-on production experience building AI and n8n automation outside Salesforce. Works in English and Korean, remotely, on KST (UTC+9).
 
 ## What sets CodeNomad apart
 - Compared with a large SI or Salesforce partner: one senior engineer covers architecture, build, UAT and go-live. The person who scopes the work is the person who writes the code, so there is no hand-off between a PM, an architect and junior developers. Enterprise experience is still there: multi-country DMS rollouts for Hyundai and Kia across Thailand, the Philippines and Indonesia, and a multi-subsidiary single-org implementation for SOLUM.
 - Compared with a typical freelance Salesforce developer: the strength is integration, not just configuration. Delivered 62 Hyundai interfaces, 60+ online sales interfaces plus 15 ERP integrations for Kia Thailand, SAP interfaces, and TLS/SSL bank integrations with Wells Fargo, Huntington Distribution Finance and DLL. Has led a 7-person development team, so can take a lead or architect role, not only ticket work.
-- Compared with offshore teams: bilingual English/Korean delivery, which suits Korean companies running global Salesforce orgs and foreign companies working with Korean or Southeast Asian subsidiaries. Currently works remotely as the founding engineer of a Chicago-based startup's Korea hub, so cross-timezone remote delivery is already proven.
+- Compared with offshore teams: bilingual English/Korean delivery, which suits Korean companies running global Salesforce orgs and foreign companies working with Korean or Southeast Asian subsidiaries.
 - Beyond Salesforce: builds and runs production automation and LLM systems on self-hosted n8n. Salesforce, external APIs and AI workflows can be connected by the same person instead of separate vendors.
-- Measured results: 80% lift in lead capture (Kia Thailand QR walk-in page), 25% fewer inbound support calls (I2GDMS customer portal), 80% ticket resolution rate at 25-30 tickets/week (Kia Thailand support).
+- Measured results (i2MAX projects): 80% lift in lead capture (Kia Thailand QR walk-in page), 25% fewer inbound support calls (I2GDMS customer portal), 80% ticket resolution rate at 25-30 tickets/week (Kia Thailand support).
 
 ## Services
 - Salesforce solution architecture and end-to-end implementation: Sales Cloud, Service Cloud, Experience Cloud (partner and customer portals), LWC, Apex
@@ -32,6 +32,7 @@
 - Languages: English, Korean
 - Working style: remote, KST (UTC+9), overlaps with APAC business hours and US evenings
 - Open to: selected Salesforce, integration, migration and automation projects, and conversations about senior or lead roles
+- Engagement: project-based (fixed scope), monthly contract, maintenance & support (monthly or hourly), or part-time; start date by discussion
 
 ## Salesforce certifications (8)
 - Platform Integration Architect
@@ -43,7 +44,7 @@
 - AI Associate
 - AI Specialist
 
-## Selected Salesforce projects
+## Selected Salesforce projects (delivered while at i2MAX, 2022-2026)
 - Huvitz (Jun 2025 - Mar 2026), Technical Project Lead: end-to-end delivery for a Korean enterprise client, from solution architecture and sprint planning to UAT and go-live; on-site workshops to turn business problems into Salesforce requirements. Sales Cloud, Service Cloud, SAP interface, data migration.
 - SOLUM (Dec 2024 - Jun 2025), Salesforce Dev Team Leader: customized the full sales cycle (lead -> opportunity -> quote -> contract -> PO -> delivery) for multiple subsidiaries in one Salesforce org; designed and built an Experience Cloud partner portal.
 - KIOTI USA (Oct 2024 - Dec 2024), Interface Developer: secure TLS/SSL interfaces between KIOTI Tractor USA and Huntington Distribution Finance, Wells Fargo and DLL for automated financing workflows.

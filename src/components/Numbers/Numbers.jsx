@@ -1,9 +1,10 @@
 import { tr } from '../../i18n';
 import styles from './Numbers.module.css';
 
-export default function Numbers({ items, lang }) {
+export default function Numbers({ items, label, lang }) {
   return (
     <section className={styles.section} data-reveal aria-label={lang === 'ko' ? '주요 수치' : 'Key numbers'}>
+      {label && <p className={styles.sectionLabel}>{tr(label, lang)}</p>}
       <div className={styles.rule} />
       <dl className={styles.grid}>
         {items.map(item => (

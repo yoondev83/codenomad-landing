@@ -12,12 +12,15 @@ export default function Footer({ ui, settings, lang, setLanguage }) {
         <div className={styles.top}>
           <Brand onDark />
           <div className={styles.ctas}>
-            <a href={`mailto:${settings.email}`} className={styles.btnDark}>{tr(ui.ctaStart, lang)}</a>
+            <a href="#contact" className={styles.btnDark} data-track="cta_footer">{tr(ui.ctaStart, lang)}</a>
             <a href="#projects" className={styles.btnLight}>{tr(ui.ctaWork, lang)}</a>
           </div>
         </div>
         <div className={styles.bottom}>
-          <span>© {year} CodeNomad · {settings.name}</span>
+          <div className={styles.legal}>
+            <span suppressHydrationWarning>© {year} CodeNomad · {settings.name}</span>
+            <a href="/privacy/" className={styles.privacy}>{tr(ui.privacy, lang)}</a>
+          </div>
           <LangToggle lang={lang} setLanguage={setLanguage} onDark />
         </div>
       </div>

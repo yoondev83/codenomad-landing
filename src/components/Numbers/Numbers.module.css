@@ -2,6 +2,16 @@
   margin-top: 56px;
 }
 
+.sectionLabel {
+  font-family: var(--font-mono);
+  font-size: 12.5px;
+  line-height: 17.5px;
+  letter-spacing: 0.5px;
+  text-transform: none; /* keeps "i2MAX" as written */
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
 .rule {
   height: 1px;
   background-color: var(--rule);

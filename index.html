@@ -13,26 +13,27 @@
     <!-- Fonts: IBM Plex Sans / Sans KR / Mono -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" rel="stylesheet" />
+    <!-- Loaded without blocking first paint; text shows in the fallback font until it arrives -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" onload="this.onload=null;this.rel='stylesheet'" />
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+KR:wght@400;500;700&family=IBM+Plex+Sans:wght@400;500;700&display=swap" /></noscript>
 
-    <!-- Apply saved theme before first paint (avoids a light/dark flash) -->
+    <!-- Before first paint: apply the saved theme, and send visitors who chose
+         Korean (or whose browser is Korean and who haven't chosen) from / to /ko/ -->
     <script>
       try {
         var t = localStorage.getItem('cn-theme') || 'dark';
         document.documentElement.setAttribute('data-theme', t);
-        var l = localStorage.getItem('cn-lang');
-        if (l === 'ko' || l === 'en') document.documentElement.lang = l;
+        if (location.pathname === '/') {
+          var l = localStorage.getItem('cn-lang');
+          var nav = (navigator.language || '').toLowerCase();
+          if (l === 'ko' || (!l && nav.indexOf('ko') === 0)) location.replace('/ko/' + location.hash);
+        }
       } catch (e) {}
     </script>
 
-    <!-- SEO & Open Graph Meta Tags -->
-    <meta name="description" content="CodeNomad is Salesforce developer Yoonsuk Chang's one-person business: Salesforce design and build, system integration, data migration and automation, in Korean or English." />
-    <meta property="og:title" content="CodeNomad | Yoonsuk Chang" />
-    <meta property="og:description" content="Salesforce design, integration and automation. I design your Salesforce project and build it myself." />
-    <meta property="og:type" content="website" />
-    <meta property="og:url" content="https://yoondev.com/" />
-    <link rel="canonical" href="https://yoondev.com/" />
-    
+    <!-- Per-language title, description, canonical, hreflang, Open Graph and
+         Twitter tags are written here by scripts/prerender.mjs at build time -->
+    <!--app-head-->
     <title>CodeNomad | Yoonsuk Chang</title>
 
     <!-- Structured data (schema.org) -->
@@ -171,7 +172,7 @@
       "@id": "https://yoondev.com/#business",
       "name": "CodeNomad",
       "url": "https://yoondev.com/",
-      "logo": "https://yoondev.com/logo.png",
+      "logo": "https://yoondev.com/logo-512.png",
       "founder": {
         "@id": "https://yoondev.com/#person"
       },
@@ -191,9 +192,6 @@
 }
     </script>
     <link rel="alternate" type="text/plain" href="/llms.txt" title="LLM-readable summary" />
-
-    <!-- Hotjar Tracking Code -->
-    <script src="https://t.contentsquare.net/uxa/9bb309c93fc42.js"></script>
 
   </head>
   <body>

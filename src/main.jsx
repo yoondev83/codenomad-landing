@@ -1,14 +1,12 @@
 import React from 'react';
-import ReactDOM from 'react-dom/client';
-import ReactGA from 'react-ga4';
+import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
+import { langFromPath } from './hooks/useLanguage';
+import { startAnalytics, installClickTracking } from './analytics';
 import './index.css';
 
-// Initialize Google Analytics with public ID
-ReactGA.initialize('G-XMMVLVEP6P');
-
-// Send initial pageview
-ReactGA.send({ hitType: 'pageview', page: window.location.pathname });
+startAnalytics();
+installClickTracking();
 
 // Developer Console Greeting
 const greeting = `
@@ -26,8 +24,14 @@ const styleContact = "font-size: 14px; font-weight: bold; color: #5C5A55;";
 
 console.log(greeting, styleTitle, styleBody, styleContact);
 
-ReactDOM.createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root');
+const app = (
   <React.StrictMode>
-    <App />
-  </React.StrictMode>,
+    <App initialLang={langFromPath(window.location.pathname)} />
+  </React.StrictMode>
 );
+
+// Production pages are prerendered (scripts/prerender.mjs): hydrate them.
+// The Vite dev server serves an empty root: render from scratch.
+if (root.hasChildNodes()) hydrateRoot(root, app);
+else createRoot(root).render(app);
