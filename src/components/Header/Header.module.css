@@ -107,18 +107,28 @@
   display: none;
 }
 
-.themeToggle {
+/* Theme and menu buttons: 36×36 px tap targets */
+.iconButton {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 28px;
-  height: 28px;
+  width: 36px;
+  height: 36px;
   color: var(--ink);
+}
+
+.iconButton:hover {
+  background-color: var(--surface);
+}
+
+.menuButton {
+  display: none;
 }
 
 .cta {
   display: inline-flex;
   align-items: center;
+  min-height: 36px;
   background-color: var(--btn-dark-bg);
   color: var(--btn-dark-fg);
   font-size: 13.5px;
@@ -137,6 +147,48 @@
   transform: translateY(1px);
 }
 
+.ctaShort {
+  display: none;
+}
+
+/* ── Menu panel (≤900px) ─────────────────────────────────────── */
+.menuPanel {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  right: 0;
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--rule);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+  padding: 8px var(--gutter) 16px;
+}
+
+.menuPanel[hidden] {
+  display: none;
+}
+
+.menuLink {
+  display: flex;
+  align-items: center;
+  min-height: 48px;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.menuPanel li:last-child .menuLink {
+  border-bottom: none;
+  text-transform: none;
+  color: var(--muted);
+}
+
+.menuLink:hover {
+  color: var(--accent);
+}
+
 @media (max-width: 1180px) {
   .clock {
     display: none;
@@ -147,6 +199,17 @@
   .nav {
     display: none;
   }
+
+  .menuButton {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 901px) {
+  /* The panel is a phone/tablet thing; never show it next to the full nav */
+  .menuPanel {
+    display: none;
+  }
 }
 
 @media (max-width: 760px) {
@@ -155,13 +218,25 @@
   }
 
   .right {
-    gap: 18px;
+    gap: 12px;
   }
 }
 
-/* The hero CTA sits right below; keep the header to one row on phones */
+/* Phones: keep "Contact" visible with a short label */
 @media (max-width: 480px) {
+  .right {
+    gap: 8px;
+  }
+
   .cta {
+    padding: 8px 12px;
+  }
+
+  .ctaFull {
     display: none;
+  }
+
+  .ctaShort {
+    display: inline;
   }
 }

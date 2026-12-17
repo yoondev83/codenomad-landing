@@ -1,28 +1,16 @@
 import { useState, useEffect, useCallback } from 'react';
 import { trackPageview } from '../analytics';
+import { langFromPath, pathFor } from '../routes';
 
-// English lives at "/", Korean at "/ko/". The URL decides the language, so
-// each version has its own prerendered page that search engines can index.
-export const LANG_PATHS = { en: '/', ko: '/ko/' };
-
-export function langFromPath(pathname) {
-  return pathname.startsWith('/ko') ? 'ko' : 'en';
-}
-
-const TITLES = {
-  en: 'CodeNomad | Yoonsuk Chang — Salesforce developer',
-  ko: 'CodeNomad | 장윤석 — 세일즈포스 개발자',
-};
-
-export function useLanguage(initialLang = 'en') {
+export function useLanguage(initialLang = 'en', page = 'home', titles = {}) {
   const [language, setLang] = useState(initialLang);
 
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = TITLES[language];
-  }, [language]);
+    if (titles[language]) document.title = titles[language];
+  }, [language, titles]);
 
-  // Back/forward between / and /ko/
+  // Back/forward between the two language URLs of this page
   useEffect(() => {
     const onPop = () => setLang(langFromPath(window.location.pathname));
     window.addEventListener('popstate', onPop);
@@ -37,10 +25,11 @@ export function useLanguage(initialLang = 'en') {
       // storage unavailable — the URL still carries the language
     }
     if (next === langFromPath(window.location.pathname)) return;
-    window.history.pushState(null, '', LANG_PATHS[next] + window.location.hash);
+    const path = pathFor(page, next);
+    window.history.pushState(null, '', path + window.location.hash);
     setLang(next);
-    trackPageview(LANG_PATHS[next]);
-  }, []);
+    trackPageview(path);
+  }, [page]);
 
   return { language, setLanguage };
 }

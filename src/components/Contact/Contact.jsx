@@ -8,7 +8,7 @@ const LIMITS = { name: 100, email: 200, company: 150, message: 5000 };
 
 export default function Contact({ data, ui, settings, lang }) {
   const [copied, setCopied] = useState(false);
-  const [status, setStatus] = useState('idle'); // idle | sending | sent | error
+  const [status, setStatus] = useState('idle'); // idle | sending | sent | error | limited
   const openedAt = useRef(0);
   const f = data.form;
 
@@ -53,12 +53,18 @@ export default function Contact({ data, ui, settings, lang }) {
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(payload),
       });
+      if (res.status === 429) {
+        setStatus('limited');
+        track('contact_form_error', { reason: 'rate_limited' });
+        return;
+      }
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
       setStatus('sent');
-      track('contact_form_submit', { lang });
-    } catch {
+      // GA4 recommended event for a received enquiry — counts only when the server accepted it
+      track('generate_lead', { form: 'contact' });
+    } catch (err) {
       setStatus('error');
-      track('contact_form_error', { lang });
+      track('contact_form_error', { reason: String(err?.message || 'network').slice(0, 40) });
     }
   };
 
@@ -71,6 +77,7 @@ export default function Contact({ data, ui, settings, lang }) {
           <p className={styles.sent} role="status">{tr(f.sent, lang)}</p>
         ) : (
           <form className={styles.form} onSubmit={onSubmit}>
+            <p className={styles.guide}>{tr(f.guide, lang)}</p>
             <div className={styles.row}>
               <label className={styles.field}>
                 <span className={styles.label}>{tr(f.name, lang)}</span>
@@ -93,7 +100,6 @@ export default function Contact({ data, ui, settings, lang }) {
                 minLength={10}
                 maxLength={LIMITS.message}
                 rows={6}
-                placeholder={tr(f.messagePlaceholder, lang)}
                 className={`${styles.input} ${styles.textarea}`}
               />
             </label>
@@ -108,13 +114,17 @@ export default function Contact({ data, ui, settings, lang }) {
               <button type="submit" className="btn-primary" disabled={status === 'sending'}>
                 {tr(status === 'sending' ? f.sending : f.submit, lang)}
               </button>
-              {status === 'error' && (
-                <p className={styles.error} role="alert">
-                  {tr(f.error, lang)}{' '}
-                  <a href={`mailto:${settings.email}`}>{settings.email}</a>
-                </p>
-              )}
+              <p className={styles.privacyNote}>
+                {tr(f.privacyNote, lang)}{' '}
+                <a href={lang === 'ko' ? '/privacy/' : '/privacy/#en'}>{tr(f.privacyLink, lang)}</a>
+              </p>
             </div>
+            {(status === 'error' || status === 'limited') && (
+              <p className={styles.error} role="alert">
+                {tr(status === 'limited' ? f.rateLimited : f.error, lang)}{' '}
+                <a href={`mailto:${settings.email}`}>{settings.email}</a>
+              </p>
+            )}
           </form>
         )}
 

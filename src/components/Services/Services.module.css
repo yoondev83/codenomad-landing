@@ -37,6 +37,19 @@
   color: var(--muted);
 }
 
+.more {
+  display: inline-block;
+  margin-top: 8px;
+  font-size: 14px;
+  line-height: 20px;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--accent);
+}
+
+.more:hover {
+  color: var(--accent);
+}
+
 @media (max-width: 760px) {
   .section {
     margin-top: 72px;

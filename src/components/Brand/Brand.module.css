@@ -1,21 +1,19 @@
 .brand {
   display: inline-flex;
   align-items: center;
-  gap: 9px;
+  gap: 10px;
   color: var(--ink);
 }
 
-.logo {
-  width: 28px;
-  height: auto;
-  /* logo2.png is black line-art on white: multiply drops the white on light backgrounds */
-  mix-blend-mode: multiply;
+/* The logo files are drawn in #242424; flip them to light on dark surfaces */
+.mark {
+  width: 56px;
+  height: 28px;
+  display: block;
 }
 
-:global(html[data-theme="dark"]) .logo,
-.onDark .logo {
+:global(html[data-theme="dark"]) .mark {
   filter: invert(1);
-  mix-blend-mode: screen;
 }
 
 .wordmark {
@@ -25,6 +23,27 @@
   letter-spacing: -0.36px;
 }
 
-.onDark {
-  color: var(--footer-fg);
+.lockup {
+  display: block;
+  width: 170px;
+  height: auto;
+  filter: invert(1);
+}
+
+/* Phones: the symbol alone, so the menu, contact and language controls fit */
+@media (max-width: 480px) {
+  .wordmark {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+}
+
+@media (max-width: 760px) {
+  .lockup {
+    width: 140px;
+  }
 }

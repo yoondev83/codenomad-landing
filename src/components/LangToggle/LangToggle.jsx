@@ -1,5 +1,5 @@
 import { Fragment } from 'react';
-import { LANG_PATHS } from '../../hooks/useLanguage';
+import { pathFor } from '../../routes';
 import styles from './LangToggle.module.css';
 
 const LANGS = [
@@ -7,9 +7,9 @@ const LANGS = [
   { code: 'ko', label: 'KO', name: '한국어' },
 ];
 
-// Real links (/ and /ko/) so the switch works without JavaScript and crawlers
-// can follow it; with JavaScript the page swaps language in place.
-export default function LangToggle({ lang, setLanguage, onDark = false }) {
+// Real links to each language's URL, so the switch works without JavaScript
+// and crawlers can follow it; with JavaScript the page swaps language in place.
+export default function LangToggle({ lang, setLanguage, page = 'home', onDark = false }) {
   const onClick = (e, code) => {
     if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
     e.preventDefault();
@@ -22,7 +22,7 @@ export default function LangToggle({ lang, setLanguage, onDark = false }) {
         <Fragment key={l.code}>
           {i > 0 && <span aria-hidden="true">/</span>}
           <a
-            href={LANG_PATHS[l.code]}
+            href={pathFor(page, l.code)}
             hrefLang={l.code}
             lang={l.code}
             title={l.name}

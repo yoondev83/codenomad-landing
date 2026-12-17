@@ -1,0 +1,106 @@
+{
+  "meta": {
+    "title": {
+      "en": "Salesforce–SAP/ERP integration | CodeNomad · Yoonsuk Chang",
+      "ko": "세일즈포스–SAP·ERP 연동 | CodeNomad · 장윤석"
+    },
+    "description": {
+      "en": "Connecting Salesforce with SAP, ERP and dealer systems: scoping, interface design, development, data migration and go-live, done by one developer in Korean or English.",
+      "ko": "세일즈포스와 SAP·ERP·딜러 시스템 연동. 연동 범위 정리, 인터페이스 설계·개발, 데이터 이관, 오픈까지 개발자 한 명이 한국어·영어로 진행합니다."
+    }
+  },
+  "eyebrow": { "en": "Service · System integration", "ko": "서비스 · 시스템 연동" },
+  "title": { "en": "Salesforce–SAP/ERP integration", "ko": "세일즈포스–SAP·ERP 연동" },
+  "lead": {
+    "en": "Quotes, orders and customer data often live in Salesforce, while products, stock, shipments and accounting live in SAP or another ERP. I design and build the connection so the two exchange data correctly.",
+    "ko": "견적·주문·고객 데이터는 세일즈포스에, 품목·재고·출고·회계 데이터는 SAP나 다른 ERP에 있는 경우가 많습니다. 두 시스템이 데이터를 제대로 주고받도록 연동을 설계하고 개발합니다."
+  },
+  "problems": {
+    "title": { "en": "When teams usually call for this", "ko": "이럴 때 맡기시면 됩니다" },
+    "items": [
+      { "en": "The same data is typed into Salesforce and the ERP by hand.", "ko": "같은 데이터를 세일즈포스와 ERP에 각각 손으로 입력하고 있다." },
+      { "en": "Sales has to open the ERP, or ask another team, to see order, stock or shipment status.", "ko": "주문·재고·출고 상태를 보려면 ERP를 따로 열거나 다른 팀에 물어봐야 한다." },
+      { "en": "Each subsidiary or dealer runs a different system, so formats and codes don't match.", "ko": "법인이나 딜러마다 시스템이 달라 데이터 형식과 코드가 맞지 않는다." },
+      { "en": "An integration exists, but when it fails nobody notices until the data no longer matches.", "ko": "연동은 있는데 실패해도 아무도 모르고, 나중에 데이터가 어긋난 걸 발견한다." }
+    ]
+  },
+  "scope": {
+    "title": { "en": "What the work covers", "ko": "작업 범위" },
+    "items": [
+      {
+        "title": { "en": "Scope the integration", "ko": "연동 범위 정리" },
+        "desc": {
+          "en": "Which data moves in which direction, how often (real time or batch), and which system is the source of truth.",
+          "ko": "어떤 데이터를 어느 방향으로, 얼마나 자주(실시간·배치) 주고받을지, 어느 시스템을 기준으로 할지 정합니다."
+        }
+      },
+      {
+        "title": { "en": "Design the interfaces", "ko": "인터페이스 설계" },
+        "desc": {
+          "en": "Protocols such as REST/SOAP, field mapping and code conversion, and how errors are caught and retried.",
+          "ko": "REST/SOAP 등 연동 방식, 필드 매핑과 코드 변환, 오류를 잡고 재처리하는 방법을 설계합니다."
+        }
+      },
+      {
+        "title": { "en": "Build and test", "ko": "개발·테스트" },
+        "desc": {
+          "en": "Build on the Salesforce side, then test end to end with the team that owns the other system.",
+          "ko": "세일즈포스 쪽을 개발하고, 상대 시스템 담당자와 함께 실제 데이터 흐름으로 연동 테스트를 합니다."
+        }
+      },
+      {
+        "title": { "en": "Migrate and go live", "ko": "이관·오픈" },
+        "desc": {
+          "en": "Initial data migration, UAT, go-live and watching the first days of real traffic.",
+          "ko": "초기 데이터 이관, UAT, 오픈, 오픈 직후 실제 데이터가 흐르는 동안의 모니터링까지 맡습니다."
+        }
+      }
+    ]
+  },
+  "experience": {
+    "title": { "en": "Integrations I've worked on", "ko": "참여한 연동 프로젝트" },
+    "titleMuted": { "en": "Team projects at i2MAX, 2022–2026.", "ko": "i2MAX 재직 시(2022–2026) 팀 프로젝트입니다." },
+    "items": [
+      {
+        "client": "Hyundai Motors DMS",
+        "role": "Interface Developer",
+        "desc": {
+          "en": "62 interfaces between Hyundai Motors ICT and Smart Sales Care in Thailand, the Philippines and Indonesia, connecting CRM data to dealer and ERP systems.",
+          "ko": "태국·필리핀·인도네시아에서 현대자동차 ICT와 Smart Sales Care 사이 인터페이스 62개를 개발해 CRM 데이터를 딜러·ERP 시스템과 연결했습니다."
+        }
+      },
+      {
+        "client": "Kia Sales Thailand DMS",
+        "role": "Lead Developer",
+        "desc": {
+          "en": "Led 7 developers on 60+ online sales interfaces and 15 ERP integrations for Kia's Thai dealer network.",
+          "ko": "기아 태국 딜러 네트워크의 온라인 세일즈 인터페이스 60개 이상, ERP 연동 15개를 개발자 7명과 함께 개발했습니다."
+        }
+      },
+      {
+        "client": "Huvitz",
+        "role": "Technical Project Lead",
+        "desc": {
+          "en": "Sales Cloud and Service Cloud build with an SAP interface and data migration, from design through UAT and go-live.",
+          "ko": "Sales Cloud·Service Cloud 구축과 SAP 인터페이스, 데이터 이관을 설계부터 UAT, 오픈까지 진행했습니다."
+        }
+      },
+      {
+        "client": "KIOTI USA",
+        "role": "Interface Developer",
+        "desc": {
+          "en": "TLS/SSL interfaces to Huntington Distribution Finance, Wells Fargo and DLL for automated financing.",
+          "ko": "Huntington Distribution Finance, Wells Fargo, DLL과 TLS/SSL 인터페이스를 개발해 금융 처리를 자동화했습니다."
+        }
+      }
+    ]
+  },
+  "engagement": {
+    "title": { "en": "How we can work", "ko": "진행 방식" },
+    "body": {
+      "en": "Project-based, monthly contract, maintenance & support, or part-time. Start date by discussion. Remote, in Korean or English.",
+      "ko": "프로젝트 단위, 월 단위 계약, 유지보수·운영, 파트타임 모두 가능합니다. 시작 일정은 협의하고, 원격으로 한국어·영어 모두 진행합니다."
+    },
+    "link": { "en": "See all services", "ko": "전체 서비스 보기" }
+  }
+}

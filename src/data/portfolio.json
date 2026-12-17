@@ -22,15 +22,20 @@
     "copied": { "en": "Copied", "ko": "복사됨" },
     "home": { "en": "CodeNomad home", "ko": "CodeNomad 홈" },
     "privacy": { "en": "Privacy", "ko": "개인정보 처리 안내" },
+    "ctaShort": { "en": "Contact", "ko": "문의" },
+    "menu": { "en": "Menu", "ko": "메뉴" },
+    "menuClose": { "en": "Close menu", "ko": "메뉴 닫기" },
+    "navCase": { "en": "Salesforce–SAP/ERP integration", "ko": "세일즈포스–SAP·ERP 연동" },
+    "more": { "en": "Read more", "ko": "자세히 보기" },
     "skip": { "en": "Skip to content", "ko": "본문으로 바로가기" }
   },
   "hero": {
     "eyebrow": { "en": "Salesforce · Integration · Automation", "ko": "세일즈포스 · 시스템 연동 · 자동화" },
-    "headline": { "en": "I design your Salesforce project", "ko": "세일즈포스 프로젝트," },
-    "headlineMuted": { "en": "and build it myself.", "ko": "설계부터 개발까지 직접 합니다." },
+    "headline": { "en": "I connect Salesforce", "ko": "세일즈포스를" },
+    "headlineMuted": { "en": "to SAP, ERP and dealer systems.", "ko": "SAP·ERP·딜러 시스템과 연결합니다." },
     "lead": {
-      "en": "I'm Yoonsuk Chang, a Salesforce developer. CodeNomad is my one-person business: I handle design, interfaces, UAT and go-live myself, in Korean or English.",
-      "ko": "세일즈포스 개발자 장윤석입니다. CodeNomad는 제가 혼자 운영하는 1인 기업으로, 설계부터 인터페이스 개발, UAT, 오픈까지 직접 맡습니다. 한국어와 영어 모두 가능합니다."
+      "en": "I'm Yoonsuk Chang, a Salesforce developer. CodeNomad is my one-person business, so the person who designs the integration also builds it: interfaces, data migration, UAT and go-live, in Korean or English.",
+      "ko": "세일즈포스 개발자 장윤석입니다. CodeNomad는 1인 기업이라 설계한 사람이 직접 개발합니다. 인터페이스 개발과 데이터 이관부터 UAT, 오픈까지 맡고, 한국어와 영어 모두 가능합니다."
     },
     "portraitAlt": { "en": "Yoonsuk Chang, founder of CodeNomad", "ko": "CodeNomad 대표 장윤석" },
     "proof": [
@@ -42,13 +47,14 @@
   },
   "integration": {
     "eyebrow": { "en": "Integration", "ko": "시스템 연동" },
-    "title": { "en": "Salesforce rarely works alone.", "ko": "세일즈포스만 단독으로 쓰는 곳은 드뭅니다." },
-    "titleMuted": { "en": "Connecting it is most of my work.", "ko": "그걸 연결하는 게 제 주 업무입니다." },
+    "title": { "en": "Systems I've connected", "ko": "세일즈포스와 연결해 본" },
+    "titleMuted": { "en": "to Salesforce.", "ko": "시스템들입니다." },
     "body": {
       "en": "SAP and ERP, dealer systems, banks, partner portals, n8n. Most of the projects I've worked on came down to getting Salesforce and these systems to exchange data reliably.",
       "ko": "SAP·ERP, 딜러 시스템, 금융기관, 파트너 포털, n8n까지. 지금까지 맡은 프로젝트 대부분이 결국 세일즈포스와 이런 시스템이 데이터를 문제없이 주고받게 만드는 일이었습니다."
     },
     "caption": { "en": "Interfaces · Migration · Portals · Automation", "ko": "인터페이스 · 이관 · 포털 · 자동화" },
+    "link": { "page": "sapErp", "label": { "en": "How a Salesforce–SAP/ERP integration project runs", "ko": "세일즈포스–SAP·ERP 연동은 이렇게 진행합니다" } },
     "diagramLabel": {
       "en": "Integration diagram: Salesforce connected to SAP/ERP, dealer DMS, banks over TLS/SSL, an Experience Cloud portal, and n8n with LLMs",
       "ko": "연동 구조도: 세일즈포스가 SAP/ERP, 딜러 DMS, TLS/SSL 금융기관, Experience Cloud 포털, n8n + LLM과 연결됨"
@@ -82,6 +88,52 @@
       "caption": { "en": "As part leader at i2MAX", "ko": "i2MAX 파트장 시절" }
     }
   ],
+  "cases": {
+    "title": { "en": "Two projects in detail", "ko": "대표 사례" },
+    "titleMuted": { "en": "Team projects at i2MAX.", "ko": "i2MAX 재직 시 팀 프로젝트입니다." },
+    "labels": {
+      "situation": { "en": "Situation", "ko": "상황" },
+      "role": { "en": "My part", "ko": "맡은 일" },
+      "result": { "en": "Outcome", "ko": "결과" }
+    },
+    "items": [
+      {
+        "client": "Hyundai Motors DMS",
+        "period": { "en": "Sep 2022 – Jun 2023", "ko": "2022.09 – 2023.06" },
+        "context": { "en": "i2MAX team project · Interface Developer", "ko": "i2MAX 팀 프로젝트 · 인터페이스 개발 담당" },
+        "situation": {
+          "en": "Salesforce CRM data on Hyundai's customer platform, Smart Sales Care, had to reach dealer and ERP systems through Hyundai Motors ICT in Thailand, the Philippines and Indonesia.",
+          "ko": "현대자동차 고객 플랫폼 Smart Sales Care의 세일즈포스 CRM 데이터를 태국·필리핀·인도네시아의 현대자동차 ICT를 거쳐 딜러·ERP 시스템과 주고받아야 했습니다."
+        },
+        "role": {
+          "en": "Developed the interfaces between Hyundai Motors ICT and Smart Sales Care as part of the i2MAX team.",
+          "ko": "i2MAX 팀에서 현대자동차 ICT와 Smart Sales Care 사이의 인터페이스 개발을 맡았습니다."
+        },
+        "result": {
+          "en": "62 interfaces across three countries, connecting CRM data to dealer and ERP systems.",
+          "ko": "3개국에서 인터페이스 62개를 개발해 CRM 데이터를 딜러·ERP 시스템과 연결했습니다."
+        }
+      },
+      {
+        "client": "Huvitz",
+        "period": { "en": "Jun 2025 – Mar 2026", "ko": "2025.06 – 2026.03" },
+        "context": { "en": "i2MAX team project · Technical Project Lead", "ko": "i2MAX 팀 프로젝트 · Technical Project Lead" },
+        "situation": {
+          "en": "A Sales Cloud and Service Cloud build that also needed an SAP interface and data migration.",
+          "ko": "Sales Cloud·Service Cloud 구축과 함께 SAP 인터페이스, 데이터 이관이 필요한 프로젝트였습니다."
+        },
+        "role": {
+          "en": "Led the technical side: solution design, sprint planning, on-site requirement workshops and UAT.",
+          "ko": "솔루션 설계, 스프린트 계획, 현장 요구사항 워크숍, UAT까지 기술 리드를 맡았습니다."
+        },
+        "result": {
+          "en": "Went live after UAT, with the SAP interface and data migration included.",
+          "ko": "SAP 인터페이스와 데이터 이관을 포함해 UAT를 거쳐 오픈했습니다."
+        }
+      }
+    ],
+    "link": { "page": "sapErp", "label": { "en": "More on Salesforce–SAP/ERP integration", "ko": "세일즈포스–SAP·ERP 연동 자세히 보기" } }
+  },
   "why": {
     "title": { "en": "What's different", "ko": "이런 점이 다릅니다" },
     "lead": {
@@ -128,7 +180,8 @@
       },
       {
         "title": { "en": "System integration", "ko": "시스템 연동" },
-        "desc": { "en": "SAP/ERP, dealer management systems (DMS), banks and financial institutions, REST/SOAP, TLS/SSL", "ko": "SAP/ERP, 딜러 관리 시스템(DMS), 금융기관, REST/SOAP, TLS/SSL" }
+        "desc": { "en": "SAP/ERP, dealer management systems (DMS), banks and financial institutions, REST/SOAP, TLS/SSL", "ko": "SAP/ERP, 딜러 관리 시스템(DMS), 금융기관, REST/SOAP, TLS/SSL" },
+        "link": { "page": "sapErp" }
       },
       {
         "title": { "en": "Code and data migration", "ko": "코드·데이터 이관" },
@@ -317,7 +370,10 @@
       "email": { "en": "Email", "ko": "이메일" },
       "company": { "en": "Company (optional)", "ko": "회사 (선택)" },
       "message": { "en": "What do you need help with?", "ko": "문의 내용" },
-      "messagePlaceholder": { "en": "Your Salesforce org, what you want to build or fix, and rough timing.", "ko": "사용 중인 세일즈포스 환경, 필요한 작업, 대략적인 일정을 적어 주세요." },
+      "guide": { "en": "Write whatever you know about your current systems, what needs solving and your preferred timing. Rough notes are fine.", "ko": "현재 시스템, 해결할 일, 희망 일정 중 아는 만큼만 적어 주세요. 정리되지 않은 메모여도 괜찮습니다." },
+      "privacyNote": { "en": "Your details are handled as described in the", "ko": "보내 주신 내용은 다음 안내에 따라 처리합니다:" },
+      "privacyLink": { "en": "privacy notice", "ko": "개인정보 처리 안내" },
+      "rateLimited": { "en": "Too many attempts. Please wait a minute or email me:", "ko": "잠시 후 다시 시도하거나 아래 메일로 보내 주세요:" },
       "submit": { "en": "Send", "ko": "보내기" },
       "sending": { "en": "Sending…", "ko": "보내는 중…" },
       "sent": { "en": "Sent. I'll reply by email.", "ko": "보냈습니다. 확인 후 메일로 답장드릴게요." },

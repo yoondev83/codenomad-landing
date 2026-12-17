@@ -1,7 +1,7 @@
 import React from 'react';
 import { createRoot, hydrateRoot } from 'react-dom/client';
 import App from './App.jsx';
-import { langFromPath } from './hooks/useLanguage';
+import { langFromPath, pageFromPath } from './routes';
 import { startAnalytics, installClickTracking } from './analytics';
 import './index.css';
 
@@ -27,7 +27,7 @@ console.log(greeting, styleTitle, styleBody, styleContact);
 const root = document.getElementById('root');
 const app = (
   <React.StrictMode>
-    <App initialLang={langFromPath(window.location.pathname)} />
+    <App initialLang={langFromPath(window.location.pathname)} page={pageFromPath(window.location.pathname)} />
   </React.StrictMode>
 );
 

@@ -1,4 +1,5 @@
 import { tr } from '../../i18n';
+import { pathFor } from '../../routes';
 import styles from './Integration.module.css';
 
 // Line glyphs drawn inside a 132×52 node, centred on x=66.
@@ -113,6 +114,9 @@ export default function Integration({ data, lang }) {
         </h2>
         <p className={styles.body}>{tr(data.body, lang)}</p>
         <p className={styles.caption}>{tr(data.caption, lang)}</p>
+        {data.link && (
+          <a href={pathFor(data.link.page, lang)} className={styles.more}>{tr(data.link.label, lang)} →</a>
+        )}
       </div>
 
       <div className={styles.frame} data-reveal role="img" aria-label={tr(data.diagramLabel, lang)}>

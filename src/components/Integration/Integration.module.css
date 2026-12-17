@@ -31,6 +31,20 @@
   color: var(--muted);
 }
 
+.more {
+  display: inline-block;
+  margin-top: 28px;
+  font-size: 15px;
+  line-height: 22px;
+  color: var(--ink);
+  border-bottom: 1.5px solid var(--accent);
+  padding-bottom: 2px;
+}
+
+.more:hover {
+  color: var(--accent);
+}
+
 .frame {
   width: 100%;
   aspect-ratio: 2 / 1;

@@ -15,7 +15,7 @@ export default function Hero({ data, ui, lang }) {
         <div className={styles.textCol}>
           <p className={styles.lead}>{tr(data.lead, lang)}</p>
           <div className={styles.ctas}>
-            <a href="#contact" className="btn-primary" data-track="cta_hero">{tr(ui.ctaStart, lang)}</a>
+            <a href="#contact" className="btn-primary" data-track="cta_click">{tr(ui.ctaStart, lang)}</a>
             <a href="#projects" className="btn-secondary">{tr(ui.ctaWork, lang)}</a>
           </div>
         </div>

@@ -1,7 +1,8 @@
 import { tr } from '../../i18n';
+import { pathFor } from '../../routes';
 import styles from './Services.module.css';
 
-export default function Services({ data, lang }) {
+export default function Services({ data, ui, lang }) {
   return (
     <section id="services" className={styles.section}>
       <h2 className="section-heading">
@@ -15,6 +16,9 @@ export default function Services({ data, lang }) {
             <div>
               <h3 className={styles.title}>{tr(item.title, lang)}</h3>
               <p className={styles.desc}>{tr(item.desc, lang)}</p>
+              {item.link && (
+                <a href={pathFor(item.link.page, lang)} className={styles.more}>{tr(ui.more, lang)} →</a>
+              )}
             </div>
           </li>
         ))}

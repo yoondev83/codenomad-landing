@@ -89,6 +89,25 @@
   min-height: 140px;
 }
 
+.guide {
+  font-size: 16px;
+  line-height: 24px;
+  color: var(--ink);
+  max-width: 640px;
+  padding-bottom: 4px;
+}
+
+.privacyNote {
+  font-size: 13.5px;
+  line-height: 20px;
+  color: var(--muted);
+}
+
+.privacyNote a {
+  color: var(--ink);
+  border-bottom: 1px solid var(--accent);
+}
+
 .honeypot {
   position: absolute;
   left: -10000px;

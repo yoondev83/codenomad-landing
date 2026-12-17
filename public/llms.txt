@@ -53,6 +53,10 @@
 - Kia Sales Thailand DMS - Support (Feb 2024 - Apr 2024): daily operations, 25-30 tickets per week at an 80% resolution rate, stable through peak sales periods.
 - Hyundai Motors DMS (Sep 2022 - Jun 2023), Interface Developer: 62 interfaces between Hyundai Motors ICT and the Smart Sales Care platform across Thailand, the Philippines and Indonesia, connecting Salesforce CRM data to dealer and ERP systems.
 
+## Pages
+- Home (English): https://yoondev.com/ · Korean: https://yoondev.com/ko/
+- Salesforce–SAP/ERP integration (English): https://yoondev.com/salesforce-sap-erp-integration/ · Korean: https://yoondev.com/ko/salesforce-sap-erp-integration/
+
 ## Contact
 - Website: https://yoondev.com/
 - Email: yoondev83@gmail.com

@@ -1,7 +1,7 @@
 .toggle {
   display: inline-flex;
   align-items: center;
-  gap: 6px;
+  gap: 2px;
   font-family: var(--font-code);
   font-size: 13px;
   line-height: 18px;
@@ -9,8 +9,14 @@
   color: var(--muted);
 }
 
+/* At least 28×28 px to tap (WCAG 2.2 target size asks for 24) */
 .btn {
-  padding: 2px 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 28px;
+  min-height: 28px;
+  padding: 0 2px;
   color: var(--muted);
   border-bottom: 1.5px solid transparent;
   transition: color 0.15s ease, border-color 0.15s ease;
@@ -23,6 +29,10 @@
 .active {
   color: var(--ink);
   border-bottom-color: var(--accent);
+}
+
+.btn:focus-visible {
+  outline-offset: 1px;
 }
 
 .onDark,
