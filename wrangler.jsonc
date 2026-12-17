@@ -14,8 +14,9 @@
   },
   "vars": {
     // "report-only": browsers report CSP violations but block nothing.
-    // "enforce": violations are blocked. Switch after reports come back clean.
-    "CSP_MODE": "report-only"
+    // "enforce": violations are blocked (reports still arrive at /api/csp-report).
+    // Enforced on 2026-12-17 after report-only showed no violations on any page.
+    "CSP_MODE": "enforce"
   },
   // Contact form: at most 3 submissions per minute per IP.
   "ratelimits": [

@@ -68,7 +68,10 @@ export default {
     }
 
     if (url.pathname === '/api/contact') {
-      return withSecurityHeaders(await handleContact(request, env));
+      const res = withSecurityHeaders(await handleContact(request, env));
+      // Shows whether the rate-limit binding is attached (no request data in it).
+      res.headers.set('X-Contact-Limiter', env.CONTACT_LIMITER ? 'on' : 'off');
+      return res;
     }
     if (url.pathname === '/api/csp-report') {
       return handleCspReport(request);
